@@ -1,0 +1,20 @@
+[
+  {
+    "file": "reports/2026-12-18T13-00-09-935Z-c750656.json",
+    "generatedAt": "2026-12-18T13:00:09.935Z",
+    "kept": 0,
+    "total": 16,
+    "byStatus": {
+      "verified": 0,
+      "weak": 0,
+      "failing": 0,
+      "untested": 16,
+      "reverify": 0
+    },
+    "gatePassed": true,
+    "sha": "c750656068c64d687c0df4a796f951d5947ea7b3",
+    "branch": "claude/traceloop-setup",
+    "pr": 2,
+    "event": "pull_request"
+  }
+]
