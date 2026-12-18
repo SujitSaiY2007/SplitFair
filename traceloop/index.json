@@ -33,5 +33,23 @@
     "sha": "1d5bf2d5f3b8a180c167f46a625da9717a3a1c14",
     "branch": "main",
     "event": "push"
+  },
+  {
+    "file": "reports/2026-12-18T13-07-18-831Z-9ecb70d.json",
+    "generatedAt": "2026-12-18T13:07:18.831Z",
+    "kept": 8,
+    "total": 16,
+    "byStatus": {
+      "verified": 8,
+      "weak": 8,
+      "failing": 0,
+      "untested": 0,
+      "reverify": 0
+    },
+    "gatePassed": true,
+    "sha": "9ecb70d1a3fbae8de73b7179325ff2f674221192",
+    "branch": "claude/features",
+    "pr": 3,
+    "event": "pull_request"
   }
 ]
