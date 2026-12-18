@@ -1,0 +1,56 @@
+name: traceloop
+# Added by `traceloop init`. On every PR, TraceLoop checks each promise in
+# requirements.md against real test results and posts one comment saying which
+# promises the PR kept, broke or changed. Docs: https://github.com/SujitSaiY2007/TraceLoop
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions:
+  contents: write        # reports on the traceloop-data branch
+  pull-requests: write   # the PR comment
+
+concurrency:
+  group: traceloop-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  traceloop:
+    name: TraceLoop
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0   # full history, so TraceLoop can see what the PR changed
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Tests (JUnit report for TraceLoop)
+        id: tests
+        run: npx vitest run --reporter=default --reporter=junit --outputFile.junit=reports/junit.xml
+        continue-on-error: true
+
+      # Mutation evidence: proves the linked tests catch real bugs, not just run the code.
+      - name: Mutation testing (Stryker)
+        if: ${{ !cancelled() }}
+        run: npx stryker run
+        continue-on-error: true
+
+      - name: TraceLoop
+        uses: SujitSaiY2007/TraceLoop@main
+        if: ${{ !cancelled() }}
+        with:
+          requirements: requirements.md
+          junit: reports/junit.xml
+          mutation: reports/mutation/mutation.json
+          dashboard-url: https://sujitsaiy2007.github.io/SplitFair/
+          llm-provider: gemini                          # optional AI explainer, free tier
+          llm-api-key: ${{ secrets.GEMINI_API_KEY }}   # no secret = AI step skipped; AI never blocks
+
+      - name: Fail when the tests failed
+        if: ${{ steps.tests.outcome == 'failure' }}
+        run: exit 1
