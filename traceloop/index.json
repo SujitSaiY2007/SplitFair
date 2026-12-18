@@ -16,5 +16,22 @@
     "branch": "claude/traceloop-setup",
     "pr": 2,
     "event": "pull_request"
+  },
+  {
+    "file": "reports/2026-12-18T13-02-11-222Z-1d5bf2d.json",
+    "generatedAt": "2026-12-18T13:02:11.222Z",
+    "kept": 0,
+    "total": 16,
+    "byStatus": {
+      "verified": 0,
+      "weak": 0,
+      "failing": 0,
+      "untested": 16,
+      "reverify": 0
+    },
+    "gatePassed": true,
+    "sha": "1d5bf2d5f3b8a180c167f46a625da9717a3a1c14",
+    "branch": "main",
+    "event": "push"
   }
 ]
