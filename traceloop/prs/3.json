@@ -1,13 +1,13 @@
 {
   "schema": "traceloop/report@1",
-  "generatedAt": "2026-12-18T13:07:18.831Z",
+  "generatedAt": "2026-12-21T13:47:58.883Z",
   "tool": {
     "name": "traceloop",
     "version": "0.1.0"
   },
   "run": {
     "repo": "SujitSaiY2007/SplitFair",
-    "sha": "9ecb70d1a3fbae8de73b7179325ff2f674221192",
+    "sha": "25ac6499260a7ec580b42071e3fe249f433a132f",
     "ref": "refs/pull/3/merge",
     "branch": "claude/features",
     "pr": 3,
@@ -16,10 +16,10 @@
   },
   "summary": {
     "total": 16,
-    "kept": 8,
+    "kept": 16,
     "byStatus": {
-      "verified": 8,
-      "weak": 8,
+      "verified": 16,
+      "weak": 0,
       "failing": 0,
       "untested": 0,
       "reverify": 0
@@ -34,11 +34,11 @@
   },
   "mutation": {
     "available": true,
-    "mutants": 343,
-    "killed": 278,
-    "survived": 57,
-    "noCoverage": 8,
-    "score": 81
+    "mutants": 322,
+    "killed": 322,
+    "survived": 0,
+    "noCoverage": 0,
+    "score": 100
   },
   "ai": {
     "enabled": false,
@@ -215,11 +215,7 @@
             21,
             22,
             23,
-            24,
-            25,
-            26,
-            27,
-            28
+            24
           ]
         }
       ],
@@ -612,10 +608,9 @@
           "value": "when"
         }
       ],
-      "status": "weak",
+      "status": "verified",
       "reasons": [
-        "mutant at src/lib/split.ts:13 survived: extra > 0 → true",
-        "code behind it changed and 2 of 15 mutants on the changed lines survived (stale evidence)"
+        "every linked test passed and no evidence check found a problem"
       ],
       "tests": [
         {
@@ -646,8 +641,7 @@
             12,
             13,
             14,
-            15,
-            16
+            15
           ]
         }
       ],
@@ -663,24 +657,7 @@
           "kind": "mutants-killed",
           "severity": "info",
           "deterministic": true,
-          "message": "its tests caught 9 of the 15 mutants they ran"
-        },
-        {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/lib/split.ts:13",
-          "message": "mutant at src/lib/split.ts:13 survived: extra > 0 → true",
-          "data": {
-            "mutator": "ConditionalExpression"
-          }
-        },
-        {
-          "kind": "stale-code",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/lib/split.ts:13",
-          "message": "code behind it changed and 2 of 15 mutants on the changed lines survived (stale evidence)"
+          "message": "its tests caught 7 of the 10 mutants they ran"
         }
       ],
       "touched": true,
@@ -709,10 +686,9 @@
           "value": "1"
         }
       ],
-      "status": "weak",
+      "status": "verified",
       "reasons": [
-        "mutant at src/lib/split.ts:13 survived: extra > 0 → true",
-        "code behind it changed and 2 of 15 mutants on the changed lines survived (stale evidence)"
+        "every linked test passed and no evidence check found a problem"
       ],
       "tests": [
         {
@@ -743,8 +719,7 @@
             12,
             13,
             14,
-            15,
-            16
+            15
           ]
         }
       ],
@@ -760,24 +735,7 @@
           "kind": "mutants-killed",
           "severity": "info",
           "deterministic": true,
-          "message": "its tests caught 9 of the 15 mutants they ran"
-        },
-        {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/lib/split.ts:13",
-          "message": "mutant at src/lib/split.ts:13 survived: extra > 0 → true",
-          "data": {
-            "mutator": "ConditionalExpression"
-          }
-        },
-        {
-          "kind": "stale-code",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/lib/split.ts:13",
-          "message": "code behind it changed and 2 of 15 mutants on the changed lines survived (stale evidence)"
+          "message": "its tests caught 7 of the 10 mutants they ran"
         }
       ],
       "touched": true,
@@ -822,12 +780,41 @@
             33,
             34
           ]
+        },
+        {
+          "key": "test/split.test.ts::REQ-2.3 leftover cents go to the largest remainder, then to the person listed first",
+          "name": "REQ-2.3 leftover cents go to the largest remainder, then to the person listed first",
+          "outcome": "passed",
+          "assertions": 3,
+          "file": "test/split.test.ts",
+          "startLine": 50,
+          "endLine": 57,
+          "assertionLines": [
+            52,
+            54,
+            56
+          ]
+        },
+        {
+          "key": "test/split.test.ts::REQ-2.3 the cents go to the biggest remainders even when another person has a bigger share",
+          "name": "REQ-2.3 the cents go to the biggest remainders even when another person has a bigger share",
+          "outcome": "passed",
+          "assertions": 3,
+          "file": "test/split.test.ts",
+          "startLine": 65,
+          "endLine": 71,
+          "assertionLines": [
+            67,
+            69,
+            70
+          ]
         }
       ],
       "code": [
         {
           "file": "src/lib/split.ts",
           "lines": [
+            22,
             23,
             24,
             25,
@@ -844,8 +831,7 @@
             36,
             37,
             38,
-            39,
-            40
+            39
           ]
         }
       ],
@@ -858,15 +844,31 @@
           "at": "test/split.test.ts:25"
         },
         {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"REQ-2.3 leftover cents go to the largest remainder, then to the person listed first\" passed with 3 real assertions",
+          "at": "test/split.test.ts:50"
+        },
+        {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"REQ-2.3 the cents go to the biggest remainders even when another person has a bigger share\" passed with 3 real assertions",
+          "at": "test/split.test.ts:65"
+        },
+        {
           "kind": "mutants-killed",
           "severity": "info",
           "deterministic": true,
-          "message": "its tests caught 8 of the 39 mutants they ran"
+          "message": "its tests caught 16 of the 35 mutants they ran"
         }
       ],
       "touched": true,
       "touchReasons": [
         "test \"REQ-2.3 a split by shares is proportional and leftover cents go to the largest remainders\" changed",
+        "test \"REQ-2.3 leftover cents go to the largest remainder, then to the person listed first\" changed",
+        "test \"REQ-2.3 the cents go to the biggest remainders even when another person has a bigger share\" changed",
         "code it runs changed (src/lib/split.ts)"
       ],
       "blocking": false
@@ -922,13 +924,13 @@
         {
           "file": "src/lib/split.ts",
           "lines": [
+            42,
             43,
             44,
             45,
             46,
             47,
-            48,
-            49
+            48
           ]
         }
       ],
@@ -981,10 +983,9 @@
           "value": "100"
         }
       ],
-      "status": "weak",
+      "status": "verified",
       "reasons": [
-        "mutant at src/lib/split.ts:54 survived: Math.abs(sum - 100) > 1e-9 → Math.abs(sum - 100) >= 1e-9",
-        "code behind it changed and 1 of 48 mutants on the changed lines survived (stale evidence)"
+        "every linked test passed and no evidence check found a problem"
       ],
       "tests": [
         {
@@ -1001,12 +1002,27 @@
             46,
             47
           ]
+        },
+        {
+          "key": "test/split.test.ts::REQ-2.5 percentages of exactly 100 are accepted and 1 percent off is rejected",
+          "name": "REQ-2.5 percentages of exactly 100 are accepted and 1 percent off is rejected",
+          "outcome": "passed",
+          "assertions": 3,
+          "file": "test/split.test.ts",
+          "startLine": 59,
+          "endLine": 63,
+          "assertionLines": [
+            60,
+            61,
+            62
+          ]
         }
       ],
       "code": [
         {
           "file": "src/lib/split.ts",
           "lines": [
+            22,
             23,
             24,
             25,
@@ -1024,14 +1040,13 @@
             37,
             38,
             39,
-            40,
+            51,
             52,
             53,
             54,
             55,
             56,
-            57,
-            58
+            57
           ]
         }
       ],
@@ -1044,32 +1059,23 @@
           "at": "test/split.test.ts:43"
         },
         {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"REQ-2.5 percentages of exactly 100 are accepted and 1 percent off is rejected\" passed with 3 real assertions",
+          "at": "test/split.test.ts:59"
+        },
+        {
           "kind": "mutants-killed",
           "severity": "info",
           "deterministic": true,
-          "message": "its tests caught 11 of the 48 mutants they ran"
-        },
-        {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/lib/split.ts:54",
-          "message": "mutant at src/lib/split.ts:54 survived: Math.abs(sum - 100) > 1e-9 → Math.abs(sum - 100) >= 1e-9",
-          "data": {
-            "mutator": "EqualityOperator"
-          }
-        },
-        {
-          "kind": "stale-code",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/lib/split.ts:54",
-          "message": "code behind it changed and 1 of 48 mutants on the changed lines survived (stale evidence)"
+          "message": "its tests caught 7 of the 44 mutants they ran"
         }
       ],
       "touched": true,
       "touchReasons": [
         "test \"REQ-2.5 percentages that do not add up to 100 are rejected\" changed",
+        "test \"REQ-2.5 percentages of exactly 100 are accepted and 1 percent off is rejected\" changed",
         "code it runs changed (src/lib/split.ts)"
       ],
       "blocking": false
@@ -1181,14 +1187,9 @@
           "value": "1"
         }
       ],
-      "status": "weak",
+      "status": "verified",
       "reasons": [
-        "mutant at src/lib/settle.ts:26 survived: b < 0 → true",
-        "mutant at src/lib/settle.ts:27 survived: b > 0 → true",
-        "mutant at src/lib/settle.ts:29 survived: debtors.length > 0 && creditors.length … → debtors.length > 0 || creditors.length …",
-        "mutant at src/lib/settle.ts:38 survived: d.left === 0 → false",
-        "mutant at src/lib/settle.ts:39 survived: c.left === 0 → false",
-        "code behind it changed and 16 of 52 mutants on the changed lines survived (stale evidence)"
+        "every linked test passed and no evidence check found a problem"
       ],
       "tests": [
         {
@@ -1208,6 +1209,48 @@
             44,
             45,
             46
+          ]
+        },
+        {
+          "key": "test/settle.test.ts::REQ-3.2 the person who owes most pays the person owed most, and people at 0 pay nobody",
+          "name": "REQ-3.2 the person who owes most pays the person owed most, and people at 0 pay nobody",
+          "outcome": "passed",
+          "assertions": 5,
+          "file": "test/settle.test.ts",
+          "startLine": 49,
+          "endLine": 68,
+          "assertionLines": [
+            51,
+            52,
+            53,
+            54,
+            56,
+            57,
+            58,
+            59,
+            61,
+            62,
+            64,
+            65,
+            66,
+            67
+          ]
+        },
+        {
+          "key": "test/settle.test.ts::REQ-3.2 payments are never invented when the balances do not add up",
+          "name": "REQ-3.2 payments are never invented when the balances do not add up",
+          "outcome": "passed",
+          "assertions": 6,
+          "file": "test/settle.test.ts",
+          "startLine": 77,
+          "endLine": 84,
+          "assertionLines": [
+            78,
+            79,
+            80,
+            81,
+            82,
+            83
           ]
         }
       ],
@@ -1248,72 +1291,31 @@
           "at": "test/settle.test.ts:24"
         },
         {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"REQ-3.2 the person who owes most pays the person owed most, and people at 0 pay nobody\" passed with 5 real assertions",
+          "at": "test/settle.test.ts:49"
+        },
+        {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"REQ-3.2 payments are never invented when the balances do not add up\" passed with 6 real assertions",
+          "at": "test/settle.test.ts:77"
+        },
+        {
           "kind": "mutants-killed",
           "severity": "info",
           "deterministic": true,
-          "message": "its tests caught 26 of the 52 mutants they ran"
-        },
-        {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/lib/settle.ts:26",
-          "message": "mutant at src/lib/settle.ts:26 survived: b < 0 → true",
-          "data": {
-            "mutator": "ConditionalExpression"
-          }
-        },
-        {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/lib/settle.ts:27",
-          "message": "mutant at src/lib/settle.ts:27 survived: b > 0 → true",
-          "data": {
-            "mutator": "ConditionalExpression"
-          }
-        },
-        {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/lib/settle.ts:29",
-          "message": "mutant at src/lib/settle.ts:29 survived: debtors.length > 0 && creditors.length … → debtors.length > 0 || creditors.length …",
-          "data": {
-            "mutator": "LogicalOperator"
-          }
-        },
-        {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/lib/settle.ts:38",
-          "message": "mutant at src/lib/settle.ts:38 survived: d.left === 0 → false",
-          "data": {
-            "mutator": "ConditionalExpression"
-          }
-        },
-        {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/lib/settle.ts:39",
-          "message": "mutant at src/lib/settle.ts:39 survived: c.left === 0 → false",
-          "data": {
-            "mutator": "ConditionalExpression"
-          }
-        },
-        {
-          "kind": "stale-code",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/lib/settle.ts:26",
-          "message": "code behind it changed and 16 of 52 mutants on the changed lines survived (stale evidence)"
+          "message": "its tests caught 38 of the 52 mutants they ran"
         }
       ],
       "touched": true,
       "touchReasons": [
         "test \"REQ-3.2 suggested payments clear every balance with at most n - 1 payments\" changed",
+        "test \"REQ-3.2 the person who owes most pays the person owed most, and people at 0 pay nobody\" changed",
+        "test \"REQ-3.2 payments are never invented when the balances do not add up\" changed",
         "code it runs changed (src/lib/settle.ts)"
       ],
       "blocking": false
@@ -1341,14 +1343,9 @@
           "value": "0"
         }
       ],
-      "status": "weak",
+      "status": "verified",
       "reasons": [
-        "mutant at src/lib/summary.ts:8 survived: payments.length === 0 → false",
-        "mutant at src/lib/money.ts:20 survived: cents < 0 → cents <= 0",
-        "mutant at src/lib/settle.ts:26 survived: Object.entries(bal).filter(([, b]) => b… → Object.entries(bal)",
-        "mutant at src/lib/settle.ts:27 survived: Object.entries(bal).filter(([, b]) => b… → Object.entries(bal)",
-        "mutant at src/lib/settle.ts:29 survived: debtors.length > 0 && creditors.length … → debtors.length > 0 || creditors.length …",
-        "code behind it changed and 18 of 153 mutants on the changed lines survived (stale evidence)"
+        "every linked test passed and no evidence check found a problem"
       ],
       "tests": [
         {
@@ -1363,6 +1360,33 @@
             38,
             41,
             42
+          ]
+        },
+        {
+          "key": "test/settle.test.ts::REQ-3.3 a group is settled only when every balance is 0",
+          "name": "REQ-3.3 a group is settled only when every balance is 0",
+          "outcome": "passed",
+          "assertions": 4,
+          "file": "test/settle.test.ts",
+          "startLine": 70,
+          "endLine": 75,
+          "assertionLines": [
+            71,
+            72,
+            73,
+            74
+          ]
+        },
+        {
+          "key": "test/summary.test.ts::REQ-3.3 the copied summary says \"All settled up\" when there is nothing to pay",
+          "name": "REQ-3.3 the copied summary says \"All settled up\" when there is nothing to pay",
+          "outcome": "passed",
+          "assertions": 1,
+          "file": "test/summary.test.ts",
+          "startLine": 17,
+          "endLine": 19,
+          "assertionLines": [
+            18
           ]
         }
       ],
@@ -1385,16 +1409,6 @@
             41,
             42,
             43
-          ]
-        },
-        {
-          "file": "src/lib/summary.ts",
-          "lines": [
-            6,
-            7,
-            8,
-            9,
-            10
           ]
         },
         {
@@ -1464,8 +1478,7 @@
             12,
             13,
             14,
-            15,
-            16
+            15
           ]
         },
         {
@@ -1480,11 +1493,17 @@
             21,
             22,
             23,
-            24,
-            25,
-            26,
-            27,
-            28
+            24
+          ]
+        },
+        {
+          "file": "src/lib/summary.ts",
+          "lines": [
+            6,
+            7,
+            8,
+            9,
+            10
           ]
         }
       ],
@@ -1497,72 +1516,31 @@
           "at": "test/app.test.tsx:35"
         },
         {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"REQ-3.3 a group is settled only when every balance is 0\" passed with 4 real assertions",
+          "at": "test/settle.test.ts:70"
+        },
+        {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"REQ-3.3 the copied summary says \"All settled up\" when there is nothing to pay\" passed with 1 real assertion",
+          "at": "test/summary.test.ts:17"
+        },
+        {
           "kind": "mutants-killed",
           "severity": "info",
           "deterministic": true,
-          "message": "its tests caught 21 of the 153 mutants they ran"
-        },
-        {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/lib/summary.ts:8",
-          "message": "mutant at src/lib/summary.ts:8 survived: payments.length === 0 → false",
-          "data": {
-            "mutator": "ConditionalExpression"
-          }
-        },
-        {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/lib/money.ts:20",
-          "message": "mutant at src/lib/money.ts:20 survived: cents < 0 → cents <= 0",
-          "data": {
-            "mutator": "EqualityOperator"
-          }
-        },
-        {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/lib/settle.ts:26",
-          "message": "mutant at src/lib/settle.ts:26 survived: Object.entries(bal).filter(([, b]) => b… → Object.entries(bal)",
-          "data": {
-            "mutator": "MethodExpression"
-          }
-        },
-        {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/lib/settle.ts:27",
-          "message": "mutant at src/lib/settle.ts:27 survived: Object.entries(bal).filter(([, b]) => b… → Object.entries(bal)",
-          "data": {
-            "mutator": "MethodExpression"
-          }
-        },
-        {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/lib/settle.ts:29",
-          "message": "mutant at src/lib/settle.ts:29 survived: debtors.length > 0 && creditors.length … → debtors.length > 0 || creditors.length …",
-          "data": {
-            "mutator": "LogicalOperator"
-          }
-        },
-        {
-          "kind": "stale-code",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/lib/summary.ts:8",
-          "message": "code behind it changed and 18 of 153 mutants on the changed lines survived (stale evidence)"
+          "message": "its tests caught 26 of the 150 mutants they ran"
         }
       ],
       "touched": true,
       "touchReasons": [
         "test \"REQ-3.3 the app shows \"All settled up\" when every balance is 0\" changed",
+        "test \"REQ-3.3 a group is settled only when every balance is 0\" changed",
+        "test \"REQ-3.3 the copied summary says \"All settled up\" when there is nothing to pay\" changed",
         "code it runs changed (src/lib/group.ts)"
       ],
       "blocking": false
@@ -1582,14 +1560,9 @@
           "value": "when"
         }
       ],
-      "status": "weak",
+      "status": "verified",
       "reasons": [
-        "mutant at src/lib/money.ts:20 survived: cents < 0 → cents <= 0",
-        "mutant at src/lib/split.ts:13 survived: extra > 0 → true",
-        "mutant at src/lib/storage.ts:31 survived: typeof data !== 'object' || data === nu… → false",
-        "mutant at src/lib/storage.ts:33 survived: !Array.isArray(g.people) || !Array.isAr… → false",
-        "mutant at src/lib/storage.ts:35 survived: typeof p === 'object' && p !== null && … → typeof p === 'object' && p !== null && …",
-        "code behind it changed and 34 of 225 mutants on the changed lines survived (stale evidence)"
+        "every linked test passed and no evidence check found a problem"
       ],
       "tests": [
         {
@@ -1618,6 +1591,20 @@
             18,
             19
           ]
+        },
+        {
+          "key": "test/storage.test.ts::REQ-4.1 the group is saved under 1 fixed key in this browser",
+          "name": "REQ-4.1 the group is saved under 1 fixed key in this browser",
+          "outcome": "passed",
+          "assertions": 3,
+          "file": "test/storage.test.ts",
+          "startLine": 50,
+          "endLine": 56,
+          "assertionLines": [
+            53,
+            54,
+            55
+          ]
         }
       ],
       "code": [
@@ -1639,16 +1626,6 @@
             41,
             42,
             43
-          ]
-        },
-        {
-          "file": "src/lib/summary.ts",
-          "lines": [
-            6,
-            7,
-            8,
-            9,
-            10
           ]
         },
         {
@@ -1718,8 +1695,7 @@
             12,
             13,
             14,
-            15,
-            16
+            15
           ]
         },
         {
@@ -1735,29 +1711,33 @@
             22,
             23,
             24,
-            25,
             26,
             27,
             28,
+            29,
             30,
             31,
             32,
-            33,
             34,
-            35,
             36,
-            37,
-            38,
             39,
             40,
             41,
             42,
             43,
-            44,
             45,
             46,
-            47,
-            48
+            47
+          ]
+        },
+        {
+          "file": "src/lib/summary.ts",
+          "lines": [
+            6,
+            7,
+            8,
+            9,
+            10
           ]
         }
       ],
@@ -1777,73 +1757,24 @@
           "at": "test/storage.test.ts:15"
         },
         {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"REQ-4.1 the group is saved under 1 fixed key in this browser\" passed with 3 real assertions",
+          "at": "test/storage.test.ts:50"
+        },
+        {
           "kind": "mutants-killed",
           "severity": "info",
           "deterministic": true,
-          "message": "its tests caught 60 of the 225 mutants they ran"
-        },
-        {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/lib/money.ts:20",
-          "message": "mutant at src/lib/money.ts:20 survived: cents < 0 → cents <= 0",
-          "data": {
-            "mutator": "EqualityOperator"
-          }
-        },
-        {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/lib/split.ts:13",
-          "message": "mutant at src/lib/split.ts:13 survived: extra > 0 → true",
-          "data": {
-            "mutator": "ConditionalExpression"
-          }
-        },
-        {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/lib/storage.ts:31",
-          "message": "mutant at src/lib/storage.ts:31 survived: typeof data !== 'object' || data === nu… → false",
-          "data": {
-            "mutator": "ConditionalExpression"
-          }
-        },
-        {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/lib/storage.ts:33",
-          "message": "mutant at src/lib/storage.ts:33 survived: !Array.isArray(g.people) || !Array.isAr… → false",
-          "data": {
-            "mutator": "ConditionalExpression"
-          }
-        },
-        {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/lib/storage.ts:35",
-          "message": "mutant at src/lib/storage.ts:35 survived: typeof p === 'object' && p !== null && … → typeof p === 'object' && p !== null && …",
-          "data": {
-            "mutator": "LogicalOperator"
-          }
-        },
-        {
-          "kind": "stale-code",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/lib/money.ts:20",
-          "message": "code behind it changed and 34 of 225 mutants on the changed lines survived (stale evidence)"
+          "message": "its tests caught 45 of the 206 mutants they ran"
         }
       ],
       "touched": true,
       "touchReasons": [
         "test \"REQ-4.1 the app restores the group saved in this browser\" changed",
         "test \"REQ-4.1 the saved people and expenses come back when the page is opened again\" changed",
+        "test \"REQ-4.1 the group is saved under 1 fixed key in this browser\" changed",
         "code it runs changed (src/lib/group.ts)"
       ],
       "blocking": false
@@ -1871,10 +1802,9 @@
           "value": "when"
         }
       ],
-      "status": "weak",
+      "status": "verified",
       "reasons": [
-        "mutant at src/lib/storage.ts:35 survived: typeof p === 'object' && p !== null && … → typeof p === 'object' && p !== null && …",
-        "code behind it changed and 21 of 89 mutants on the changed lines survived (stale evidence)"
+        "every linked test passed and no evidence check found a problem"
       ],
       "tests": [
         {
@@ -1895,11 +1825,11 @@
           "outcome": "passed",
           "assertions": 2,
           "file": "test/storage.test.ts",
-          "startLine": 22,
-          "endLine": 29,
+          "startLine": 27,
+          "endLine": 48,
           "assertionLines": [
-            26,
-            28
+            45,
+            47
           ]
         }
       ],
@@ -1955,29 +1885,23 @@
             22,
             23,
             24,
-            25,
             26,
             27,
             28,
+            29,
             30,
             31,
             32,
-            33,
             34,
-            35,
             36,
-            37,
-            38,
             39,
             40,
             41,
             42,
             43,
-            44,
             45,
             46,
-            47,
-            48
+            47
           ]
         }
       ],
@@ -1994,30 +1918,13 @@
           "severity": "info",
           "deterministic": true,
           "message": "\"REQ-4.2 unreadable saved data starts an empty group with a notice\" passed with 2 real assertions",
-          "at": "test/storage.test.ts:22"
+          "at": "test/storage.test.ts:27"
         },
         {
           "kind": "mutants-killed",
           "severity": "info",
           "deterministic": true,
-          "message": "its tests caught 16 of the 89 mutants they ran"
-        },
-        {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/lib/storage.ts:35",
-          "message": "mutant at src/lib/storage.ts:35 survived: typeof p === 'object' && p !== null && … → typeof p === 'object' && p !== null && …",
-          "data": {
-            "mutator": "LogicalOperator"
-          }
-        },
-        {
-          "kind": "stale-code",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/lib/storage.ts:31",
-          "message": "code behind it changed and 21 of 89 mutants on the changed lines survived (stale evidence)"
+          "message": "its tests caught 39 of the 82 mutants they ran"
         }
       ],
       "touched": true,
@@ -2055,13 +1962,26 @@
           "value": "line"
         }
       ],
-      "status": "weak",
+      "status": "verified",
       "reasons": [
-        "mutant at src/lib/summary.ts:8 survived: payments.length === 0 → false",
-        "mutant at src/lib/money.ts:20 survived: cents < 0 → cents <= 0",
-        "code behind it changed and 3 of 24 mutants on the changed lines survived (stale evidence)"
+        "every linked test passed and no evidence check found a problem"
       ],
       "tests": [
+        {
+          "key": "test/group.test.ts::amounts > REQ-5.1 money in the summary is shown in rupees with 2 decimals",
+          "name": "amounts > REQ-5.1 money in the summary is shown in rupees with 2 decimals",
+          "outcome": "passed",
+          "assertions": 4,
+          "file": "test/group.test.ts",
+          "startLine": 66,
+          "endLine": 71,
+          "assertionLines": [
+            67,
+            68,
+            69,
+            70
+          ]
+        },
         {
           "key": "test/summary.test.ts::REQ-5.1 the copied summary has 1 plain-text line per payment, like \"Asha pays Ben ₹120.50\"",
           "name": "REQ-5.1 the copied summary has 1 plain-text line per payment, like \"Asha pays Ben ₹120.50\"",
@@ -2074,19 +1994,21 @@
             13,
             14
           ]
+        },
+        {
+          "key": "test/summary.test.ts::REQ-5.1 the summary falls back to the id for someone who is not in the group",
+          "name": "REQ-5.1 the summary falls back to the id for someone who is not in the group",
+          "outcome": "passed",
+          "assertions": 1,
+          "file": "test/summary.test.ts",
+          "startLine": 21,
+          "endLine": 23,
+          "assertionLines": [
+            22
+          ]
         }
       ],
       "code": [
-        {
-          "file": "src/lib/summary.ts",
-          "lines": [
-            6,
-            7,
-            8,
-            9,
-            10
-          ]
-        },
         {
           "file": "src/lib/money.ts",
           "lines": [
@@ -2098,9 +2020,26 @@
             24,
             25
           ]
+        },
+        {
+          "file": "src/lib/summary.ts",
+          "lines": [
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
         }
       ],
       "evidence": [
+        {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"amounts > REQ-5.1 money in the summary is shown in rupees with 2 decimals\" passed with 4 real assertions",
+          "at": "test/group.test.ts:66"
+        },
         {
           "kind": "test-passed",
           "severity": "info",
@@ -2109,43 +2048,25 @@
           "at": "test/summary.test.ts:4"
         },
         {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"REQ-5.1 the summary falls back to the id for someone who is not in the group\" passed with 1 real assertion",
+          "at": "test/summary.test.ts:21"
+        },
+        {
           "kind": "mutants-killed",
           "severity": "info",
           "deterministic": true,
-          "message": "its tests caught 20 of the 24 mutants they ran"
-        },
-        {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/lib/summary.ts:8",
-          "message": "mutant at src/lib/summary.ts:8 survived: payments.length === 0 → false",
-          "data": {
-            "mutator": "ConditionalExpression"
-          }
-        },
-        {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/lib/money.ts:20",
-          "message": "mutant at src/lib/money.ts:20 survived: cents < 0 → cents <= 0",
-          "data": {
-            "mutator": "EqualityOperator"
-          }
-        },
-        {
-          "kind": "stale-code",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/lib/summary.ts:7",
-          "message": "code behind it changed and 3 of 24 mutants on the changed lines survived (stale evidence)"
+          "message": "its tests caught 24 of the 25 mutants they ran"
         }
       ],
       "touched": true,
       "touchReasons": [
+        "test \"amounts > REQ-5.1 money in the summary is shown in rupees with 2 decimals\" changed",
         "test \"REQ-5.1 the copied summary has 1 plain-text line per payment, like \"Asha pays Ben ₹120.50\"\" changed",
-        "code it runs changed (src/lib/summary.ts)"
+        "test \"REQ-5.1 the summary falls back to the id for someone who is not in the group\" changed",
+        "code it runs changed (src/lib/money.ts)"
       ],
       "blocking": false
     }
@@ -2260,9 +2181,9 @@
         }
       },
       {
-        "id": "code:src/lib/storage.ts:13-28",
+        "id": "code:src/lib/storage.ts:13-24",
         "type": "code",
-        "label": "src/lib/storage.ts:13-28",
+        "label": "src/lib/storage.ts:13-24",
         "data": {
           "file": "src/lib/storage.ts",
           "lines": [
@@ -2275,11 +2196,7 @@
             21,
             22,
             23,
-            24,
-            25,
-            26,
-            27,
-            28
+            24
           ]
         }
       },
@@ -2465,7 +2382,7 @@
         "id": "crit:REQ-2.1",
         "type": "criterion",
         "label": "REQ-2.1",
-        "status": "weak",
+        "status": "verified",
         "data": {
           "text": "WHEN an expense is split equally, THE SYSTEM SHALL give every person a whole-cent share and make the shares add up to the exact total."
         }
@@ -2488,9 +2405,9 @@
         }
       },
       {
-        "id": "code:src/lib/split.ts:7-16",
+        "id": "code:src/lib/split.ts:7-15",
         "type": "code",
-        "label": "src/lib/split.ts:7-16",
+        "label": "src/lib/split.ts:7-15",
         "data": {
           "file": "src/lib/split.ts",
           "lines": [
@@ -2502,15 +2419,14 @@
             12,
             13,
             14,
-            15,
-            16
+            15
           ]
         }
       },
       {
         "id": "ev:REQ-2.1:1",
         "type": "evidence",
-        "label": "its tests caught 9 of the 15 mutants they ran",
+        "label": "its tests caught 7 of the 10 mutants they ran",
         "data": {
           "kind": "mutants-killed",
           "severity": "info",
@@ -2518,32 +2434,10 @@
         }
       },
       {
-        "id": "ev:REQ-2.1:2",
-        "type": "evidence",
-        "label": "mutant at src/lib/split.ts:13 survived: extra > 0 → true",
-        "data": {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/lib/split.ts:13"
-        }
-      },
-      {
-        "id": "ev:REQ-2.1:3",
-        "type": "evidence",
-        "label": "code behind it changed and 2 of 15 mutants on the changed lines survived (stale evidence)",
-        "data": {
-          "kind": "stale-code",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/lib/split.ts:13"
-        }
-      },
-      {
         "id": "crit:REQ-2.2",
         "type": "criterion",
         "label": "REQ-2.2",
-        "status": "weak",
+        "status": "verified",
         "data": {
           "text": "WHEN an equal split leaves extra cents, THE SYSTEM SHALL give 1 extra cent each to the people listed first."
         }
@@ -2568,33 +2462,11 @@
       {
         "id": "ev:REQ-2.2:1",
         "type": "evidence",
-        "label": "its tests caught 9 of the 15 mutants they ran",
+        "label": "its tests caught 7 of the 10 mutants they ran",
         "data": {
           "kind": "mutants-killed",
           "severity": "info",
           "deterministic": true
-        }
-      },
-      {
-        "id": "ev:REQ-2.2:2",
-        "type": "evidence",
-        "label": "mutant at src/lib/split.ts:13 survived: extra > 0 → true",
-        "data": {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/lib/split.ts:13"
-        }
-      },
-      {
-        "id": "ev:REQ-2.2:3",
-        "type": "evidence",
-        "label": "code behind it changed and 2 of 15 mutants on the changed lines survived (stale evidence)",
-        "data": {
-          "kind": "stale-code",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/lib/split.ts:13"
         }
       },
       {
@@ -2624,12 +2496,47 @@
         }
       },
       {
-        "id": "code:src/lib/split.ts:23-40",
+        "id": "test:test/split.test.ts::REQ-2.3 leftover cents go to the largest remainder, then to the person listed first",
+        "type": "test",
+        "label": "REQ-2.3 leftover cents go to the largest remainder, then to the person listed first",
+        "data": {
+          "file": "test/split.test.ts",
+          "line": 50
+        }
+      },
+      {
+        "id": "result:test/split.test.ts::REQ-2.3 leftover cents go to the largest remainder, then to the person listed first",
+        "type": "result",
+        "label": "passed",
+        "data": {
+          "outcome": "passed"
+        }
+      },
+      {
+        "id": "test:test/split.test.ts::REQ-2.3 the cents go to the biggest remainders even when another person has a bigger share",
+        "type": "test",
+        "label": "REQ-2.3 the cents go to the biggest remainders even when another person has a bigger share",
+        "data": {
+          "file": "test/split.test.ts",
+          "line": 65
+        }
+      },
+      {
+        "id": "result:test/split.test.ts::REQ-2.3 the cents go to the biggest remainders even when another person has a bigger share",
+        "type": "result",
+        "label": "passed",
+        "data": {
+          "outcome": "passed"
+        }
+      },
+      {
+        "id": "code:src/lib/split.ts:22-39",
         "type": "code",
-        "label": "src/lib/split.ts:23-40",
+        "label": "src/lib/split.ts:22-39",
         "data": {
           "file": "src/lib/split.ts",
           "lines": [
+            22,
             23,
             24,
             25,
@@ -2646,15 +2553,14 @@
             36,
             37,
             38,
-            39,
-            40
+            39
           ]
         }
       },
       {
-        "id": "ev:REQ-2.3:1",
+        "id": "ev:REQ-2.3:3",
         "type": "evidence",
-        "label": "its tests caught 8 of the 39 mutants they ran",
+        "label": "its tests caught 16 of the 35 mutants they ran",
         "data": {
           "kind": "mutants-killed",
           "severity": "info",
@@ -2688,19 +2594,19 @@
         }
       },
       {
-        "id": "code:src/lib/split.ts:43-49",
+        "id": "code:src/lib/split.ts:42-48",
         "type": "code",
-        "label": "src/lib/split.ts:43-49",
+        "label": "src/lib/split.ts:42-48",
         "data": {
           "file": "src/lib/split.ts",
           "lines": [
+            42,
             43,
             44,
             45,
             46,
             47,
-            48,
-            49
+            48
           ]
         }
       },
@@ -2718,7 +2624,7 @@
         "id": "crit:REQ-2.5",
         "type": "criterion",
         "label": "REQ-2.5",
-        "status": "weak",
+        "status": "verified",
         "data": {
           "text": "WHEN percentages do not add up to 100, THE SYSTEM SHALL reject the split."
         }
@@ -2741,12 +2647,30 @@
         }
       },
       {
-        "id": "code:src/lib/split.ts:23-58",
+        "id": "test:test/split.test.ts::REQ-2.5 percentages of exactly 100 are accepted and 1 percent off is rejected",
+        "type": "test",
+        "label": "REQ-2.5 percentages of exactly 100 are accepted and 1 percent off is rejected",
+        "data": {
+          "file": "test/split.test.ts",
+          "line": 59
+        }
+      },
+      {
+        "id": "result:test/split.test.ts::REQ-2.5 percentages of exactly 100 are accepted and 1 percent off is rejected",
+        "type": "result",
+        "label": "passed",
+        "data": {
+          "outcome": "passed"
+        }
+      },
+      {
+        "id": "code:src/lib/split.ts:22-57",
         "type": "code",
-        "label": "src/lib/split.ts:23-58",
+        "label": "src/lib/split.ts:22-57",
         "data": {
           "file": "src/lib/split.ts",
           "lines": [
+            22,
             23,
             24,
             25,
@@ -2764,47 +2688,24 @@
             37,
             38,
             39,
-            40,
+            51,
             52,
             53,
             54,
             55,
             56,
-            57,
-            58
+            57
           ]
-        }
-      },
-      {
-        "id": "ev:REQ-2.5:1",
-        "type": "evidence",
-        "label": "its tests caught 11 of the 48 mutants they ran",
-        "data": {
-          "kind": "mutants-killed",
-          "severity": "info",
-          "deterministic": true
         }
       },
       {
         "id": "ev:REQ-2.5:2",
         "type": "evidence",
-        "label": "mutant at src/lib/split.ts:54 survived: Math.abs(sum - 100) > 1e-9 → Math.abs(sum - 100) >= 1e-9",
+        "label": "its tests caught 7 of the 44 mutants they ran",
         "data": {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/lib/split.ts:54"
-        }
-      },
-      {
-        "id": "ev:REQ-2.5:3",
-        "type": "evidence",
-        "label": "code behind it changed and 1 of 48 mutants on the changed lines survived (stale evidence)",
-        "data": {
-          "kind": "stale-code",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/lib/split.ts:54"
+          "kind": "mutants-killed",
+          "severity": "info",
+          "deterministic": true
         }
       },
       {
@@ -2871,7 +2772,7 @@
         "id": "crit:REQ-3.2",
         "type": "criterion",
         "label": "REQ-3.2",
-        "status": "weak",
+        "status": "verified",
         "data": {
           "text": "WHEN payments are suggested, THE SYSTEM SHALL clear every balance with at most 1 fewer payment than the number of people."
         }
@@ -2887,6 +2788,40 @@
       },
       {
         "id": "result:test/settle.test.ts::REQ-3.2 suggested payments clear every balance with at most n - 1 payments",
+        "type": "result",
+        "label": "passed",
+        "data": {
+          "outcome": "passed"
+        }
+      },
+      {
+        "id": "test:test/settle.test.ts::REQ-3.2 the person who owes most pays the person owed most, and people at 0 pay nobody",
+        "type": "test",
+        "label": "REQ-3.2 the person who owes most pays the person owed most, and people at 0 pay nobody",
+        "data": {
+          "file": "test/settle.test.ts",
+          "line": 49
+        }
+      },
+      {
+        "id": "result:test/settle.test.ts::REQ-3.2 the person who owes most pays the person owed most, and people at 0 pay nobody",
+        "type": "result",
+        "label": "passed",
+        "data": {
+          "outcome": "passed"
+        }
+      },
+      {
+        "id": "test:test/settle.test.ts::REQ-3.2 payments are never invented when the balances do not add up",
+        "type": "test",
+        "label": "REQ-3.2 payments are never invented when the balances do not add up",
+        "data": {
+          "file": "test/settle.test.ts",
+          "line": 77
+        }
+      },
+      {
+        "id": "result:test/settle.test.ts::REQ-3.2 payments are never invented when the balances do not add up",
         "type": "result",
         "label": "passed",
         "data": {
@@ -2925,9 +2860,9 @@
         }
       },
       {
-        "id": "ev:REQ-3.2:1",
+        "id": "ev:REQ-3.2:3",
         "type": "evidence",
-        "label": "its tests caught 26 of the 52 mutants they ran",
+        "label": "its tests caught 38 of the 52 mutants they ran",
         "data": {
           "kind": "mutants-killed",
           "severity": "info",
@@ -2935,76 +2870,10 @@
         }
       },
       {
-        "id": "ev:REQ-3.2:2",
-        "type": "evidence",
-        "label": "mutant at src/lib/settle.ts:26 survived: b < 0 → true",
-        "data": {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/lib/settle.ts:26"
-        }
-      },
-      {
-        "id": "ev:REQ-3.2:3",
-        "type": "evidence",
-        "label": "mutant at src/lib/settle.ts:27 survived: b > 0 → true",
-        "data": {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/lib/settle.ts:27"
-        }
-      },
-      {
-        "id": "ev:REQ-3.2:4",
-        "type": "evidence",
-        "label": "mutant at src/lib/settle.ts:29 survived: debtors.length > 0 && creditors.length … → debtors.length > 0 || creditors.length …",
-        "data": {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/lib/settle.ts:29"
-        }
-      },
-      {
-        "id": "ev:REQ-3.2:5",
-        "type": "evidence",
-        "label": "mutant at src/lib/settle.ts:38 survived: d.left === 0 → false",
-        "data": {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/lib/settle.ts:38"
-        }
-      },
-      {
-        "id": "ev:REQ-3.2:6",
-        "type": "evidence",
-        "label": "mutant at src/lib/settle.ts:39 survived: c.left === 0 → false",
-        "data": {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/lib/settle.ts:39"
-        }
-      },
-      {
-        "id": "ev:REQ-3.2:7",
-        "type": "evidence",
-        "label": "code behind it changed and 16 of 52 mutants on the changed lines survived (stale evidence)",
-        "data": {
-          "kind": "stale-code",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/lib/settle.ts:26"
-        }
-      },
-      {
         "id": "crit:REQ-3.3",
         "type": "criterion",
         "label": "REQ-3.3",
-        "status": "weak",
+        "status": "verified",
         "data": {
           "text": "WHEN every balance is 0, THE SYSTEM SHALL show the message \"All settled up\"."
         }
@@ -3020,6 +2889,40 @@
       },
       {
         "id": "result:test/app.test.tsx::REQ-3.3 the app shows \"All settled up\" when every balance is 0",
+        "type": "result",
+        "label": "passed",
+        "data": {
+          "outcome": "passed"
+        }
+      },
+      {
+        "id": "test:test/settle.test.ts::REQ-3.3 a group is settled only when every balance is 0",
+        "type": "test",
+        "label": "REQ-3.3 a group is settled only when every balance is 0",
+        "data": {
+          "file": "test/settle.test.ts",
+          "line": 70
+        }
+      },
+      {
+        "id": "result:test/settle.test.ts::REQ-3.3 a group is settled only when every balance is 0",
+        "type": "result",
+        "label": "passed",
+        "data": {
+          "outcome": "passed"
+        }
+      },
+      {
+        "id": "test:test/summary.test.ts::REQ-3.3 the copied summary says \"All settled up\" when there is nothing to pay",
+        "type": "test",
+        "label": "REQ-3.3 the copied summary says \"All settled up\" when there is nothing to pay",
+        "data": {
+          "file": "test/summary.test.ts",
+          "line": 17
+        }
+      },
+      {
+        "id": "result:test/summary.test.ts::REQ-3.3 the copied summary says \"All settled up\" when there is nothing to pay",
         "type": "result",
         "label": "passed",
         "data": {
@@ -3048,21 +2951,6 @@
             41,
             42,
             43
-          ]
-        }
-      },
-      {
-        "id": "code:src/lib/summary.ts:6-10",
-        "type": "code",
-        "label": "src/lib/summary.ts:6-10",
-        "data": {
-          "file": "src/lib/summary.ts",
-          "lines": [
-            6,
-            7,
-            8,
-            9,
-            10
           ]
         }
       },
@@ -3133,79 +3021,28 @@
         }
       },
       {
-        "id": "ev:REQ-3.3:1",
-        "type": "evidence",
-        "label": "its tests caught 21 of the 153 mutants they ran",
+        "id": "code:src/lib/summary.ts:6-10",
+        "type": "code",
+        "label": "src/lib/summary.ts:6-10",
         "data": {
-          "kind": "mutants-killed",
-          "severity": "info",
-          "deterministic": true
-        }
-      },
-      {
-        "id": "ev:REQ-3.3:2",
-        "type": "evidence",
-        "label": "mutant at src/lib/summary.ts:8 survived: payments.length === 0 → false",
-        "data": {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/lib/summary.ts:8"
+          "file": "src/lib/summary.ts",
+          "lines": [
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
         }
       },
       {
         "id": "ev:REQ-3.3:3",
         "type": "evidence",
-        "label": "mutant at src/lib/money.ts:20 survived: cents < 0 → cents <= 0",
+        "label": "its tests caught 26 of the 150 mutants they ran",
         "data": {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/lib/money.ts:20"
-        }
-      },
-      {
-        "id": "ev:REQ-3.3:4",
-        "type": "evidence",
-        "label": "mutant at src/lib/settle.ts:26 survived: Object.entries(bal).filter(([, b]) => b… → Object.entries(bal)",
-        "data": {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/lib/settle.ts:26"
-        }
-      },
-      {
-        "id": "ev:REQ-3.3:5",
-        "type": "evidence",
-        "label": "mutant at src/lib/settle.ts:27 survived: Object.entries(bal).filter(([, b]) => b… → Object.entries(bal)",
-        "data": {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/lib/settle.ts:27"
-        }
-      },
-      {
-        "id": "ev:REQ-3.3:6",
-        "type": "evidence",
-        "label": "mutant at src/lib/settle.ts:29 survived: debtors.length > 0 && creditors.length … → debtors.length > 0 || creditors.length …",
-        "data": {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/lib/settle.ts:29"
-        }
-      },
-      {
-        "id": "ev:REQ-3.3:7",
-        "type": "evidence",
-        "label": "code behind it changed and 18 of 153 mutants on the changed lines survived (stale evidence)",
-        "data": {
-          "kind": "stale-code",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/lib/summary.ts:8"
+          "kind": "mutants-killed",
+          "severity": "info",
+          "deterministic": true
         }
       },
       {
@@ -3217,7 +3054,7 @@
         "id": "crit:REQ-4.1",
         "type": "criterion",
         "label": "REQ-4.1",
-        "status": "weak",
+        "status": "verified",
         "data": {
           "text": "WHEN the page is opened again, THE SYSTEM SHALL restore the people and expenses saved in this browser."
         }
@@ -3257,9 +3094,26 @@
         }
       },
       {
-        "id": "code:src/lib/storage.ts:13-48",
+        "id": "test:test/storage.test.ts::REQ-4.1 the group is saved under 1 fixed key in this browser",
+        "type": "test",
+        "label": "REQ-4.1 the group is saved under 1 fixed key in this browser",
+        "data": {
+          "file": "test/storage.test.ts",
+          "line": 50
+        }
+      },
+      {
+        "id": "result:test/storage.test.ts::REQ-4.1 the group is saved under 1 fixed key in this browser",
+        "type": "result",
+        "label": "passed",
+        "data": {
+          "outcome": "passed"
+        }
+      },
+      {
+        "id": "code:src/lib/storage.ts:13-47",
         "type": "code",
-        "label": "src/lib/storage.ts:13-48",
+        "label": "src/lib/storage.ts:13-47",
         "data": {
           "file": "src/lib/storage.ts",
           "lines": [
@@ -3273,36 +3127,30 @@
             22,
             23,
             24,
-            25,
             26,
             27,
             28,
+            29,
             30,
             31,
             32,
-            33,
             34,
-            35,
             36,
-            37,
-            38,
             39,
             40,
             41,
             42,
             43,
-            44,
             45,
             46,
-            47,
-            48
+            47
           ]
         }
       },
       {
-        "id": "ev:REQ-4.1:2",
+        "id": "ev:REQ-4.1:3",
         "type": "evidence",
-        "label": "its tests caught 60 of the 225 mutants they ran",
+        "label": "its tests caught 45 of the 206 mutants they ran",
         "data": {
           "kind": "mutants-killed",
           "severity": "info",
@@ -3310,76 +3158,10 @@
         }
       },
       {
-        "id": "ev:REQ-4.1:3",
-        "type": "evidence",
-        "label": "mutant at src/lib/money.ts:20 survived: cents < 0 → cents <= 0",
-        "data": {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/lib/money.ts:20"
-        }
-      },
-      {
-        "id": "ev:REQ-4.1:4",
-        "type": "evidence",
-        "label": "mutant at src/lib/split.ts:13 survived: extra > 0 → true",
-        "data": {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/lib/split.ts:13"
-        }
-      },
-      {
-        "id": "ev:REQ-4.1:5",
-        "type": "evidence",
-        "label": "mutant at src/lib/storage.ts:31 survived: typeof data !== 'object' || data === nu… → false",
-        "data": {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/lib/storage.ts:31"
-        }
-      },
-      {
-        "id": "ev:REQ-4.1:6",
-        "type": "evidence",
-        "label": "mutant at src/lib/storage.ts:33 survived: !Array.isArray(g.people) || !Array.isAr… → false",
-        "data": {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/lib/storage.ts:33"
-        }
-      },
-      {
-        "id": "ev:REQ-4.1:7",
-        "type": "evidence",
-        "label": "mutant at src/lib/storage.ts:35 survived: typeof p === 'object' && p !== null && … → typeof p === 'object' && p !== null && …",
-        "data": {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/lib/storage.ts:35"
-        }
-      },
-      {
-        "id": "ev:REQ-4.1:8",
-        "type": "evidence",
-        "label": "code behind it changed and 34 of 225 mutants on the changed lines survived (stale evidence)",
-        "data": {
-          "kind": "stale-code",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/lib/money.ts:20"
-        }
-      },
-      {
         "id": "crit:REQ-4.2",
         "type": "criterion",
         "label": "REQ-4.2",
-        "status": "weak",
+        "status": "verified",
         "data": {
           "text": "WHEN the saved data cannot be read, THE SYSTEM SHALL start an empty group and show the message \"Saved data was unreadable, so a new group was started\"."
         }
@@ -3407,7 +3189,7 @@
         "label": "REQ-4.2 unreadable saved data starts an empty group with a notice",
         "data": {
           "file": "test/storage.test.ts",
-          "line": 22
+          "line": 27
         }
       },
       {
@@ -3432,33 +3214,11 @@
       {
         "id": "ev:REQ-4.2:2",
         "type": "evidence",
-        "label": "its tests caught 16 of the 89 mutants they ran",
+        "label": "its tests caught 39 of the 82 mutants they ran",
         "data": {
           "kind": "mutants-killed",
           "severity": "info",
           "deterministic": true
-        }
-      },
-      {
-        "id": "ev:REQ-4.2:3",
-        "type": "evidence",
-        "label": "mutant at src/lib/storage.ts:35 survived: typeof p === 'object' && p !== null && … → typeof p === 'object' && p !== null && …",
-        "data": {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/lib/storage.ts:35"
-        }
-      },
-      {
-        "id": "ev:REQ-4.2:4",
-        "type": "evidence",
-        "label": "code behind it changed and 21 of 89 mutants on the changed lines survived (stale evidence)",
-        "data": {
-          "kind": "stale-code",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/lib/storage.ts:31"
         }
       },
       {
@@ -3470,9 +3230,26 @@
         "id": "crit:REQ-5.1",
         "type": "criterion",
         "label": "REQ-5.1",
-        "status": "weak",
+        "status": "verified",
         "data": {
           "text": "WHEN the summary is copied, THE SYSTEM SHALL produce plain text with 1 line per suggested payment, written as \"Asha pays Ben ₹120.50\"."
+        }
+      },
+      {
+        "id": "test:test/group.test.ts::amounts > REQ-5.1 money in the summary is shown in rupees with 2 decimals",
+        "type": "test",
+        "label": "amounts > REQ-5.1 money in the summary is shown in rupees with 2 decimals",
+        "data": {
+          "file": "test/group.test.ts",
+          "line": 66
+        }
+      },
+      {
+        "id": "result:test/group.test.ts::amounts > REQ-5.1 money in the summary is shown in rupees with 2 decimals",
+        "type": "result",
+        "label": "passed",
+        "data": {
+          "outcome": "passed"
         }
       },
       {
@@ -3486,6 +3263,23 @@
       },
       {
         "id": "result:test/summary.test.ts::REQ-5.1 the copied summary has 1 plain-text line per payment, like \"Asha pays Ben ₹120.50\"",
+        "type": "result",
+        "label": "passed",
+        "data": {
+          "outcome": "passed"
+        }
+      },
+      {
+        "id": "test:test/summary.test.ts::REQ-5.1 the summary falls back to the id for someone who is not in the group",
+        "type": "test",
+        "label": "REQ-5.1 the summary falls back to the id for someone who is not in the group",
+        "data": {
+          "file": "test/summary.test.ts",
+          "line": 21
+        }
+      },
+      {
+        "id": "result:test/summary.test.ts::REQ-5.1 the summary falls back to the id for someone who is not in the group",
         "type": "result",
         "label": "passed",
         "data": {
@@ -3510,46 +3304,13 @@
         }
       },
       {
-        "id": "ev:REQ-5.1:1",
+        "id": "ev:REQ-5.1:3",
         "type": "evidence",
-        "label": "its tests caught 20 of the 24 mutants they ran",
+        "label": "its tests caught 24 of the 25 mutants they ran",
         "data": {
           "kind": "mutants-killed",
           "severity": "info",
           "deterministic": true
-        }
-      },
-      {
-        "id": "ev:REQ-5.1:2",
-        "type": "evidence",
-        "label": "mutant at src/lib/summary.ts:8 survived: payments.length === 0 → false",
-        "data": {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/lib/summary.ts:8"
-        }
-      },
-      {
-        "id": "ev:REQ-5.1:3",
-        "type": "evidence",
-        "label": "mutant at src/lib/money.ts:20 survived: cents < 0 → cents <= 0",
-        "data": {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/lib/money.ts:20"
-        }
-      },
-      {
-        "id": "ev:REQ-5.1:4",
-        "type": "evidence",
-        "label": "code behind it changed and 3 of 24 mutants on the changed lines survived (stale evidence)",
-        "data": {
-          "kind": "stale-code",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/lib/summary.ts:7"
         }
       }
     ],
@@ -3601,12 +3362,12 @@
       },
       {
         "from": "test:test/app.test.tsx::REQ-1.1 the app shows \"Name is required\" for a blank name",
-        "to": "code:src/lib/storage.ts:13-28",
+        "to": "code:src/lib/storage.ts:13-24",
         "type": "runs"
       },
       {
         "from": "test:test/group.test.ts::people > REQ-1.1 a blank name is rejected with \"Name is required\"",
-        "to": "code:src/lib/storage.ts:13-28",
+        "to": "code:src/lib/storage.ts:13-24",
         "type": "runs"
       },
       {
@@ -3731,22 +3492,12 @@
       },
       {
         "from": "test:test/split.test.ts::REQ-2.1 an equal split gives whole-cent shares that add up to the exact total",
-        "to": "code:src/lib/split.ts:7-16",
+        "to": "code:src/lib/split.ts:7-15",
         "type": "runs"
       },
       {
         "from": "crit:REQ-2.1",
         "to": "ev:REQ-2.1:1",
-        "type": "evidence"
-      },
-      {
-        "from": "crit:REQ-2.1",
-        "to": "ev:REQ-2.1:2",
-        "type": "evidence"
-      },
-      {
-        "from": "crit:REQ-2.1",
-        "to": "ev:REQ-2.1:3",
         "type": "evidence"
       },
       {
@@ -3766,22 +3517,12 @@
       },
       {
         "from": "test:test/split.test.ts::REQ-2.2 extra cents go 1 each to the people listed first",
-        "to": "code:src/lib/split.ts:7-16",
+        "to": "code:src/lib/split.ts:7-15",
         "type": "runs"
       },
       {
         "from": "crit:REQ-2.2",
         "to": "ev:REQ-2.2:1",
-        "type": "evidence"
-      },
-      {
-        "from": "crit:REQ-2.2",
-        "to": "ev:REQ-2.2:2",
-        "type": "evidence"
-      },
-      {
-        "from": "crit:REQ-2.2",
-        "to": "ev:REQ-2.2:3",
         "type": "evidence"
       },
       {
@@ -3800,13 +3541,43 @@
         "type": "result"
       },
       {
+        "from": "crit:REQ-2.3",
+        "to": "test:test/split.test.ts::REQ-2.3 leftover cents go to the largest remainder, then to the person listed first",
+        "type": "proved-by"
+      },
+      {
+        "from": "test:test/split.test.ts::REQ-2.3 leftover cents go to the largest remainder, then to the person listed first",
+        "to": "result:test/split.test.ts::REQ-2.3 leftover cents go to the largest remainder, then to the person listed first",
+        "type": "result"
+      },
+      {
+        "from": "crit:REQ-2.3",
+        "to": "test:test/split.test.ts::REQ-2.3 the cents go to the biggest remainders even when another person has a bigger share",
+        "type": "proved-by"
+      },
+      {
+        "from": "test:test/split.test.ts::REQ-2.3 the cents go to the biggest remainders even when another person has a bigger share",
+        "to": "result:test/split.test.ts::REQ-2.3 the cents go to the biggest remainders even when another person has a bigger share",
+        "type": "result"
+      },
+      {
         "from": "test:test/split.test.ts::REQ-2.3 a split by shares is proportional and leftover cents go to the largest remainders",
-        "to": "code:src/lib/split.ts:23-40",
+        "to": "code:src/lib/split.ts:22-39",
+        "type": "runs"
+      },
+      {
+        "from": "test:test/split.test.ts::REQ-2.3 leftover cents go to the largest remainder, then to the person listed first",
+        "to": "code:src/lib/split.ts:22-39",
+        "type": "runs"
+      },
+      {
+        "from": "test:test/split.test.ts::REQ-2.3 the cents go to the biggest remainders even when another person has a bigger share",
+        "to": "code:src/lib/split.ts:22-39",
         "type": "runs"
       },
       {
         "from": "crit:REQ-2.3",
-        "to": "ev:REQ-2.3:1",
+        "to": "ev:REQ-2.3:3",
         "type": "evidence"
       },
       {
@@ -3826,7 +3597,7 @@
       },
       {
         "from": "test:test/split.test.ts::REQ-2.4 exact amounts that do not add up are rejected with the difference in cents",
-        "to": "code:src/lib/split.ts:43-49",
+        "to": "code:src/lib/split.ts:42-48",
         "type": "runs"
       },
       {
@@ -3850,23 +3621,28 @@
         "type": "result"
       },
       {
+        "from": "crit:REQ-2.5",
+        "to": "test:test/split.test.ts::REQ-2.5 percentages of exactly 100 are accepted and 1 percent off is rejected",
+        "type": "proved-by"
+      },
+      {
+        "from": "test:test/split.test.ts::REQ-2.5 percentages of exactly 100 are accepted and 1 percent off is rejected",
+        "to": "result:test/split.test.ts::REQ-2.5 percentages of exactly 100 are accepted and 1 percent off is rejected",
+        "type": "result"
+      },
+      {
         "from": "test:test/split.test.ts::REQ-2.5 percentages that do not add up to 100 are rejected",
-        "to": "code:src/lib/split.ts:23-58",
+        "to": "code:src/lib/split.ts:22-57",
+        "type": "runs"
+      },
+      {
+        "from": "test:test/split.test.ts::REQ-2.5 percentages of exactly 100 are accepted and 1 percent off is rejected",
+        "to": "code:src/lib/split.ts:22-57",
         "type": "runs"
       },
       {
         "from": "crit:REQ-2.5",
-        "to": "ev:REQ-2.5:1",
-        "type": "evidence"
-      },
-      {
-        "from": "crit:REQ-2.5",
         "to": "ev:REQ-2.5:2",
-        "type": "evidence"
-      },
-      {
-        "from": "crit:REQ-2.5",
-        "to": "ev:REQ-2.5:3",
         "type": "evidence"
       },
       {
@@ -3910,43 +3686,43 @@
         "type": "result"
       },
       {
+        "from": "crit:REQ-3.2",
+        "to": "test:test/settle.test.ts::REQ-3.2 the person who owes most pays the person owed most, and people at 0 pay nobody",
+        "type": "proved-by"
+      },
+      {
+        "from": "test:test/settle.test.ts::REQ-3.2 the person who owes most pays the person owed most, and people at 0 pay nobody",
+        "to": "result:test/settle.test.ts::REQ-3.2 the person who owes most pays the person owed most, and people at 0 pay nobody",
+        "type": "result"
+      },
+      {
+        "from": "crit:REQ-3.2",
+        "to": "test:test/settle.test.ts::REQ-3.2 payments are never invented when the balances do not add up",
+        "type": "proved-by"
+      },
+      {
+        "from": "test:test/settle.test.ts::REQ-3.2 payments are never invented when the balances do not add up",
+        "to": "result:test/settle.test.ts::REQ-3.2 payments are never invented when the balances do not add up",
+        "type": "result"
+      },
+      {
         "from": "test:test/settle.test.ts::REQ-3.2 suggested payments clear every balance with at most n - 1 payments",
         "to": "code:src/lib/settle.ts:25-46",
         "type": "runs"
       },
       {
-        "from": "crit:REQ-3.2",
-        "to": "ev:REQ-3.2:1",
-        "type": "evidence"
+        "from": "test:test/settle.test.ts::REQ-3.2 the person who owes most pays the person owed most, and people at 0 pay nobody",
+        "to": "code:src/lib/settle.ts:25-46",
+        "type": "runs"
       },
       {
-        "from": "crit:REQ-3.2",
-        "to": "ev:REQ-3.2:2",
-        "type": "evidence"
+        "from": "test:test/settle.test.ts::REQ-3.2 payments are never invented when the balances do not add up",
+        "to": "code:src/lib/settle.ts:25-46",
+        "type": "runs"
       },
       {
         "from": "crit:REQ-3.2",
         "to": "ev:REQ-3.2:3",
-        "type": "evidence"
-      },
-      {
-        "from": "crit:REQ-3.2",
-        "to": "ev:REQ-3.2:4",
-        "type": "evidence"
-      },
-      {
-        "from": "crit:REQ-3.2",
-        "to": "ev:REQ-3.2:5",
-        "type": "evidence"
-      },
-      {
-        "from": "crit:REQ-3.2",
-        "to": "ev:REQ-3.2:6",
-        "type": "evidence"
-      },
-      {
-        "from": "crit:REQ-3.2",
-        "to": "ev:REQ-3.2:7",
         "type": "evidence"
       },
       {
@@ -3965,17 +3741,52 @@
         "type": "result"
       },
       {
+        "from": "crit:REQ-3.3",
+        "to": "test:test/settle.test.ts::REQ-3.3 a group is settled only when every balance is 0",
+        "type": "proved-by"
+      },
+      {
+        "from": "test:test/settle.test.ts::REQ-3.3 a group is settled only when every balance is 0",
+        "to": "result:test/settle.test.ts::REQ-3.3 a group is settled only when every balance is 0",
+        "type": "result"
+      },
+      {
+        "from": "crit:REQ-3.3",
+        "to": "test:test/summary.test.ts::REQ-3.3 the copied summary says \"All settled up\" when there is nothing to pay",
+        "type": "proved-by"
+      },
+      {
+        "from": "test:test/summary.test.ts::REQ-3.3 the copied summary says \"All settled up\" when there is nothing to pay",
+        "to": "result:test/summary.test.ts::REQ-3.3 the copied summary says \"All settled up\" when there is nothing to pay",
+        "type": "result"
+      },
+      {
         "from": "test:test/app.test.tsx::REQ-3.3 the app shows \"All settled up\" when every balance is 0",
         "to": "code:src/lib/group.ts:26-43",
         "type": "runs"
       },
       {
-        "from": "test:test/app.test.tsx::REQ-3.3 the app shows \"All settled up\" when every balance is 0",
-        "to": "code:src/lib/summary.ts:6-10",
+        "from": "test:test/settle.test.ts::REQ-3.3 a group is settled only when every balance is 0",
+        "to": "code:src/lib/group.ts:26-43",
+        "type": "runs"
+      },
+      {
+        "from": "test:test/summary.test.ts::REQ-3.3 the copied summary says \"All settled up\" when there is nothing to pay",
+        "to": "code:src/lib/group.ts:26-43",
         "type": "runs"
       },
       {
         "from": "test:test/app.test.tsx::REQ-3.3 the app shows \"All settled up\" when every balance is 0",
+        "to": "code:src/lib/money.ts:8-25",
+        "type": "runs"
+      },
+      {
+        "from": "test:test/settle.test.ts::REQ-3.3 a group is settled only when every balance is 0",
+        "to": "code:src/lib/money.ts:8-25",
+        "type": "runs"
+      },
+      {
+        "from": "test:test/summary.test.ts::REQ-3.3 the copied summary says \"All settled up\" when there is nothing to pay",
         "to": "code:src/lib/money.ts:8-25",
         "type": "runs"
       },
@@ -3985,48 +3796,63 @@
         "type": "runs"
       },
       {
-        "from": "test:test/app.test.tsx::REQ-3.3 the app shows \"All settled up\" when every balance is 0",
-        "to": "code:src/lib/split.ts:7-16",
+        "from": "test:test/settle.test.ts::REQ-3.3 a group is settled only when every balance is 0",
+        "to": "code:src/lib/settle.ts:10-46",
+        "type": "runs"
+      },
+      {
+        "from": "test:test/summary.test.ts::REQ-3.3 the copied summary says \"All settled up\" when there is nothing to pay",
+        "to": "code:src/lib/settle.ts:10-46",
         "type": "runs"
       },
       {
         "from": "test:test/app.test.tsx::REQ-3.3 the app shows \"All settled up\" when every balance is 0",
-        "to": "code:src/lib/storage.ts:13-28",
+        "to": "code:src/lib/split.ts:7-15",
         "type": "runs"
       },
       {
-        "from": "crit:REQ-3.3",
-        "to": "ev:REQ-3.3:1",
-        "type": "evidence"
+        "from": "test:test/settle.test.ts::REQ-3.3 a group is settled only when every balance is 0",
+        "to": "code:src/lib/split.ts:7-15",
+        "type": "runs"
       },
       {
-        "from": "crit:REQ-3.3",
-        "to": "ev:REQ-3.3:2",
-        "type": "evidence"
+        "from": "test:test/summary.test.ts::REQ-3.3 the copied summary says \"All settled up\" when there is nothing to pay",
+        "to": "code:src/lib/split.ts:7-15",
+        "type": "runs"
+      },
+      {
+        "from": "test:test/app.test.tsx::REQ-3.3 the app shows \"All settled up\" when every balance is 0",
+        "to": "code:src/lib/storage.ts:13-24",
+        "type": "runs"
+      },
+      {
+        "from": "test:test/settle.test.ts::REQ-3.3 a group is settled only when every balance is 0",
+        "to": "code:src/lib/storage.ts:13-24",
+        "type": "runs"
+      },
+      {
+        "from": "test:test/summary.test.ts::REQ-3.3 the copied summary says \"All settled up\" when there is nothing to pay",
+        "to": "code:src/lib/storage.ts:13-24",
+        "type": "runs"
+      },
+      {
+        "from": "test:test/app.test.tsx::REQ-3.3 the app shows \"All settled up\" when every balance is 0",
+        "to": "code:src/lib/summary.ts:6-10",
+        "type": "runs"
+      },
+      {
+        "from": "test:test/settle.test.ts::REQ-3.3 a group is settled only when every balance is 0",
+        "to": "code:src/lib/summary.ts:6-10",
+        "type": "runs"
+      },
+      {
+        "from": "test:test/summary.test.ts::REQ-3.3 the copied summary says \"All settled up\" when there is nothing to pay",
+        "to": "code:src/lib/summary.ts:6-10",
+        "type": "runs"
       },
       {
         "from": "crit:REQ-3.3",
         "to": "ev:REQ-3.3:3",
-        "type": "evidence"
-      },
-      {
-        "from": "crit:REQ-3.3",
-        "to": "ev:REQ-3.3:4",
-        "type": "evidence"
-      },
-      {
-        "from": "crit:REQ-3.3",
-        "to": "ev:REQ-3.3:5",
-        "type": "evidence"
-      },
-      {
-        "from": "crit:REQ-3.3",
-        "to": "ev:REQ-3.3:6",
-        "type": "evidence"
-      },
-      {
-        "from": "crit:REQ-3.3",
-        "to": "ev:REQ-3.3:7",
         "type": "evidence"
       },
       {
@@ -4055,98 +3881,108 @@
         "type": "result"
       },
       {
-        "from": "test:test/app.test.tsx::REQ-4.1 the app restores the group saved in this browser",
-        "to": "code:src/lib/group.ts:26-43",
-        "type": "runs"
-      },
-      {
-        "from": "test:test/storage.test.ts::REQ-4.1 the saved people and expenses come back when the page is opened again",
-        "to": "code:src/lib/group.ts:26-43",
-        "type": "runs"
-      },
-      {
-        "from": "test:test/app.test.tsx::REQ-4.1 the app restores the group saved in this browser",
-        "to": "code:src/lib/summary.ts:6-10",
-        "type": "runs"
-      },
-      {
-        "from": "test:test/storage.test.ts::REQ-4.1 the saved people and expenses come back when the page is opened again",
-        "to": "code:src/lib/summary.ts:6-10",
-        "type": "runs"
-      },
-      {
-        "from": "test:test/app.test.tsx::REQ-4.1 the app restores the group saved in this browser",
-        "to": "code:src/lib/money.ts:8-25",
-        "type": "runs"
-      },
-      {
-        "from": "test:test/storage.test.ts::REQ-4.1 the saved people and expenses come back when the page is opened again",
-        "to": "code:src/lib/money.ts:8-25",
-        "type": "runs"
-      },
-      {
-        "from": "test:test/app.test.tsx::REQ-4.1 the app restores the group saved in this browser",
-        "to": "code:src/lib/settle.ts:10-46",
-        "type": "runs"
-      },
-      {
-        "from": "test:test/storage.test.ts::REQ-4.1 the saved people and expenses come back when the page is opened again",
-        "to": "code:src/lib/settle.ts:10-46",
-        "type": "runs"
-      },
-      {
-        "from": "test:test/app.test.tsx::REQ-4.1 the app restores the group saved in this browser",
-        "to": "code:src/lib/split.ts:7-16",
-        "type": "runs"
-      },
-      {
-        "from": "test:test/storage.test.ts::REQ-4.1 the saved people and expenses come back when the page is opened again",
-        "to": "code:src/lib/split.ts:7-16",
-        "type": "runs"
-      },
-      {
-        "from": "test:test/app.test.tsx::REQ-4.1 the app restores the group saved in this browser",
-        "to": "code:src/lib/storage.ts:13-48",
-        "type": "runs"
-      },
-      {
-        "from": "test:test/storage.test.ts::REQ-4.1 the saved people and expenses come back when the page is opened again",
-        "to": "code:src/lib/storage.ts:13-48",
-        "type": "runs"
-      },
-      {
         "from": "crit:REQ-4.1",
-        "to": "ev:REQ-4.1:2",
-        "type": "evidence"
+        "to": "test:test/storage.test.ts::REQ-4.1 the group is saved under 1 fixed key in this browser",
+        "type": "proved-by"
+      },
+      {
+        "from": "test:test/storage.test.ts::REQ-4.1 the group is saved under 1 fixed key in this browser",
+        "to": "result:test/storage.test.ts::REQ-4.1 the group is saved under 1 fixed key in this browser",
+        "type": "result"
+      },
+      {
+        "from": "test:test/app.test.tsx::REQ-4.1 the app restores the group saved in this browser",
+        "to": "code:src/lib/group.ts:26-43",
+        "type": "runs"
+      },
+      {
+        "from": "test:test/storage.test.ts::REQ-4.1 the saved people and expenses come back when the page is opened again",
+        "to": "code:src/lib/group.ts:26-43",
+        "type": "runs"
+      },
+      {
+        "from": "test:test/storage.test.ts::REQ-4.1 the group is saved under 1 fixed key in this browser",
+        "to": "code:src/lib/group.ts:26-43",
+        "type": "runs"
+      },
+      {
+        "from": "test:test/app.test.tsx::REQ-4.1 the app restores the group saved in this browser",
+        "to": "code:src/lib/money.ts:8-25",
+        "type": "runs"
+      },
+      {
+        "from": "test:test/storage.test.ts::REQ-4.1 the saved people and expenses come back when the page is opened again",
+        "to": "code:src/lib/money.ts:8-25",
+        "type": "runs"
+      },
+      {
+        "from": "test:test/storage.test.ts::REQ-4.1 the group is saved under 1 fixed key in this browser",
+        "to": "code:src/lib/money.ts:8-25",
+        "type": "runs"
+      },
+      {
+        "from": "test:test/app.test.tsx::REQ-4.1 the app restores the group saved in this browser",
+        "to": "code:src/lib/settle.ts:10-46",
+        "type": "runs"
+      },
+      {
+        "from": "test:test/storage.test.ts::REQ-4.1 the saved people and expenses come back when the page is opened again",
+        "to": "code:src/lib/settle.ts:10-46",
+        "type": "runs"
+      },
+      {
+        "from": "test:test/storage.test.ts::REQ-4.1 the group is saved under 1 fixed key in this browser",
+        "to": "code:src/lib/settle.ts:10-46",
+        "type": "runs"
+      },
+      {
+        "from": "test:test/app.test.tsx::REQ-4.1 the app restores the group saved in this browser",
+        "to": "code:src/lib/split.ts:7-15",
+        "type": "runs"
+      },
+      {
+        "from": "test:test/storage.test.ts::REQ-4.1 the saved people and expenses come back when the page is opened again",
+        "to": "code:src/lib/split.ts:7-15",
+        "type": "runs"
+      },
+      {
+        "from": "test:test/storage.test.ts::REQ-4.1 the group is saved under 1 fixed key in this browser",
+        "to": "code:src/lib/split.ts:7-15",
+        "type": "runs"
+      },
+      {
+        "from": "test:test/app.test.tsx::REQ-4.1 the app restores the group saved in this browser",
+        "to": "code:src/lib/storage.ts:13-47",
+        "type": "runs"
+      },
+      {
+        "from": "test:test/storage.test.ts::REQ-4.1 the saved people and expenses come back when the page is opened again",
+        "to": "code:src/lib/storage.ts:13-47",
+        "type": "runs"
+      },
+      {
+        "from": "test:test/storage.test.ts::REQ-4.1 the group is saved under 1 fixed key in this browser",
+        "to": "code:src/lib/storage.ts:13-47",
+        "type": "runs"
+      },
+      {
+        "from": "test:test/app.test.tsx::REQ-4.1 the app restores the group saved in this browser",
+        "to": "code:src/lib/summary.ts:6-10",
+        "type": "runs"
+      },
+      {
+        "from": "test:test/storage.test.ts::REQ-4.1 the saved people and expenses come back when the page is opened again",
+        "to": "code:src/lib/summary.ts:6-10",
+        "type": "runs"
+      },
+      {
+        "from": "test:test/storage.test.ts::REQ-4.1 the group is saved under 1 fixed key in this browser",
+        "to": "code:src/lib/summary.ts:6-10",
+        "type": "runs"
       },
       {
         "from": "crit:REQ-4.1",
         "to": "ev:REQ-4.1:3",
-        "type": "evidence"
-      },
-      {
-        "from": "crit:REQ-4.1",
-        "to": "ev:REQ-4.1:4",
-        "type": "evidence"
-      },
-      {
-        "from": "crit:REQ-4.1",
-        "to": "ev:REQ-4.1:5",
-        "type": "evidence"
-      },
-      {
-        "from": "crit:REQ-4.1",
-        "to": "ev:REQ-4.1:6",
-        "type": "evidence"
-      },
-      {
-        "from": "crit:REQ-4.1",
-        "to": "ev:REQ-4.1:7",
-        "type": "evidence"
-      },
-      {
-        "from": "crit:REQ-4.1",
-        "to": "ev:REQ-4.1:8",
         "type": "evidence"
       },
       {
@@ -4196,12 +4032,12 @@
       },
       {
         "from": "test:test/app.test.tsx::REQ-4.2 the app shows a notice when saved data is unreadable",
-        "to": "code:src/lib/storage.ts:13-48",
+        "to": "code:src/lib/storage.ts:13-47",
         "type": "runs"
       },
       {
         "from": "test:test/storage.test.ts::REQ-4.2 unreadable saved data starts an empty group with a notice",
-        "to": "code:src/lib/storage.ts:13-48",
+        "to": "code:src/lib/storage.ts:13-47",
         "type": "runs"
       },
       {
@@ -4210,19 +4046,19 @@
         "type": "evidence"
       },
       {
-        "from": "crit:REQ-4.2",
-        "to": "ev:REQ-4.2:3",
-        "type": "evidence"
-      },
-      {
-        "from": "crit:REQ-4.2",
-        "to": "ev:REQ-4.2:4",
-        "type": "evidence"
-      },
-      {
         "from": "req:REQ-5",
         "to": "crit:REQ-5.1",
         "type": "has"
+      },
+      {
+        "from": "crit:REQ-5.1",
+        "to": "test:test/group.test.ts::amounts > REQ-5.1 money in the summary is shown in rupees with 2 decimals",
+        "type": "proved-by"
+      },
+      {
+        "from": "test:test/group.test.ts::amounts > REQ-5.1 money in the summary is shown in rupees with 2 decimals",
+        "to": "result:test/group.test.ts::amounts > REQ-5.1 money in the summary is shown in rupees with 2 decimals",
+        "type": "result"
       },
       {
         "from": "crit:REQ-5.1",
@@ -4235,8 +4071,18 @@
         "type": "result"
       },
       {
-        "from": "test:test/summary.test.ts::REQ-5.1 the copied summary has 1 plain-text line per payment, like \"Asha pays Ben ₹120.50\"",
-        "to": "code:src/lib/summary.ts:6-10",
+        "from": "crit:REQ-5.1",
+        "to": "test:test/summary.test.ts::REQ-5.1 the summary falls back to the id for someone who is not in the group",
+        "type": "proved-by"
+      },
+      {
+        "from": "test:test/summary.test.ts::REQ-5.1 the summary falls back to the id for someone who is not in the group",
+        "to": "result:test/summary.test.ts::REQ-5.1 the summary falls back to the id for someone who is not in the group",
+        "type": "result"
+      },
+      {
+        "from": "test:test/group.test.ts::amounts > REQ-5.1 money in the summary is shown in rupees with 2 decimals",
+        "to": "code:src/lib/money.ts:19-25",
         "type": "runs"
       },
       {
@@ -4245,23 +4091,28 @@
         "type": "runs"
       },
       {
-        "from": "crit:REQ-5.1",
-        "to": "ev:REQ-5.1:1",
-        "type": "evidence"
+        "from": "test:test/summary.test.ts::REQ-5.1 the summary falls back to the id for someone who is not in the group",
+        "to": "code:src/lib/money.ts:19-25",
+        "type": "runs"
       },
       {
-        "from": "crit:REQ-5.1",
-        "to": "ev:REQ-5.1:2",
-        "type": "evidence"
+        "from": "test:test/group.test.ts::amounts > REQ-5.1 money in the summary is shown in rupees with 2 decimals",
+        "to": "code:src/lib/summary.ts:6-10",
+        "type": "runs"
+      },
+      {
+        "from": "test:test/summary.test.ts::REQ-5.1 the copied summary has 1 plain-text line per payment, like \"Asha pays Ben ₹120.50\"",
+        "to": "code:src/lib/summary.ts:6-10",
+        "type": "runs"
+      },
+      {
+        "from": "test:test/summary.test.ts::REQ-5.1 the summary falls back to the id for someone who is not in the group",
+        "to": "code:src/lib/summary.ts:6-10",
+        "type": "runs"
       },
       {
         "from": "crit:REQ-5.1",
         "to": "ev:REQ-5.1:3",
-        "type": "evidence"
-      },
-      {
-        "from": "crit:REQ-5.1",
-        "to": "ev:REQ-5.1:4",
         "type": "evidence"
       }
     ]
@@ -4274,25 +4125,9 @@
       "overlap": 0.44,
       "sharedLines": 1,
       "basis": "coverage"
-    },
-    {
-      "test": "amounts > money is shown in rupees with 2 decimals",
-      "testFile": "test/group.test.ts",
-      "criterion": "REQ-5.1",
-      "overlap": 0.49,
-      "sharedLines": 5,
-      "basis": "coverage"
-    },
-    {
-      "test": "amounts > money is shown in rupees with 2 decimals",
-      "testFile": "test/group.test.ts",
-      "criterion": "REQ-4.1",
-      "overlap": 0.39,
-      "sharedLines": 5,
-      "basis": "coverage"
     }
   ],
   "unlinkedTests": 2,
   "warnings": [],
-  "durationMs": 79
+  "durationMs": 87
 }
