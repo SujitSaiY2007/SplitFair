@@ -46,3 +46,26 @@ test('REQ-2.5 percentages that do not add up to 100 are rejected', () => {
   expect(splitPercent(1000, { a: 60, b: 40 })).toEqual({ ok: true, value: { a: 600, b: 400 } });
   expect(splitPercent(100, { a: 33.3, b: 33.3, c: 33.4 })).toEqual({ ok: true, value: { a: 33, b: 33, c: 34 } });
 });
+
+test('REQ-2.3 leftover cents go to the largest remainder, then to the person listed first', () => {
+  // 10 in 1:1:7 → floors 1, 1, 7 and the 1 leftover cent goes to c (remainder .78), not to a.
+  expect(splitShares(10, { a: 1, b: 1, c: 7 })).toEqual({ ok: true, value: { a: 1, b: 1, c: 8 } });
+  // 2 in 1:1:1:1 → every remainder is .5, so the first 2 listed get the cents.
+  expect(splitShares(2, { a: 1, b: 1, c: 1, d: 1 })).toEqual({ ok: true, value: { a: 1, b: 1, c: 0, d: 0 } });
+  // Shares are proportional even when one person has a far bigger floor than another's remainder.
+  expect(splitShares(7, { a: 1, b: 4, c: 1 })).toEqual({ ok: true, value: { a: 1, b: 5, c: 1 } });
+});
+
+test('REQ-2.5 percentages of exactly 100 are accepted and 1 percent off is rejected', () => {
+  expect(splitPercent(1000, { a: 99, b: 1 })).toEqual({ ok: true, value: { a: 990, b: 10 } });
+  expect(splitPercent(1000, { a: 99, b: 0 })).toEqual({ ok: false, message: 'Percentages add up to 99, not 100' });
+  expect(splitPercent(1000, { a: 70, b: 31 }).ok).toBe(false);
+});
+
+test('REQ-2.3 the cents go to the biggest remainders even when another person has a bigger share', () => {
+  // 3 in 1:1:2 → 0.75, 0.75 and 1.5: a and b have the biggest remainders, so they get the 2 leftover cents.
+  expect(splitShares(3, { a: 1, b: 1, c: 2 })).toEqual({ ok: true, value: { a: 1, b: 1, c: 1 } });
+  // 1 cent among 3 equal shares goes to the first listed, and 2 cents to the first 2.
+  expect(splitShares(1, { a: 1, b: 1, c: 1 })).toEqual({ ok: true, value: { a: 1, b: 0, c: 0 } });
+  expect(splitShares(2, { a: 1, b: 1, c: 1 })).toEqual({ ok: true, value: { a: 1, b: 1, c: 0 } });
+});

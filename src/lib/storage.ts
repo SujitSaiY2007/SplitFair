@@ -18,31 +18,30 @@ export function saveGroup(storage: KeyValue, group: Group): void {
 export function loadGroup(storage: KeyValue): Loaded {
   const raw = storage.getItem(STORAGE_KEY);
   if (raw === null) return { group: emptyGroup() };
-  try {
-    const data: unknown = JSON.parse(raw);
-    if (isGroup(data)) return { group: data };
-  } catch {
-    // fall through to a fresh group
-  }
+  const parsed = parseJson(raw);
+  if (parsed !== null && isGroup(parsed.value)) return { group: parsed.value };
   return { group: emptyGroup(), notice: UNREADABLE_MESSAGE };
 }
 
+function parseJson(raw: string): { value: unknown } | null {
+  try {
+    return { value: JSON.parse(raw) };
+  } catch {
+    return null;
+  }
+}
+
+const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
+
+const isPerson = (p: unknown) => isRecord(p) && typeof p.id === 'string' && typeof p.name === 'string';
+
+const isExpense = (e: unknown) =>
+  isRecord(e) &&
+  typeof e.id === 'string' &&
+  typeof e.paidBy === 'string' &&
+  Number.isInteger(e.amount) &&
+  isRecord(e.owed);
+
 function isGroup(data: unknown): data is Group {
-  if (typeof data !== 'object' || data === null) return false;
-  const g = data as Record<string, unknown>;
-  if (!Array.isArray(g.people) || !Array.isArray(g.expenses)) return false;
-  const people = g.people.every(
-    (p) => typeof p === 'object' && p !== null && typeof p.id === 'string' && typeof p.name === 'string',
-  );
-  const expenses = g.expenses.every(
-    (e) =>
-      typeof e === 'object' &&
-      e !== null &&
-      typeof e.id === 'string' &&
-      typeof e.paidBy === 'string' &&
-      Number.isInteger(e.amount) &&
-      typeof e.owed === 'object' &&
-      e.owed !== null,
-  );
-  return people && expenses;
+  return isRecord(data) && Array.isArray(data.people) && Array.isArray(data.expenses) && data.people.every(isPerson) && data.expenses.every(isExpense);
 }

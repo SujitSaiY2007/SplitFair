@@ -6,12 +6,11 @@ export type Shares = Record<string, number>;
 /** Equal split. Extra cents go 1 each to the people listed first. */
 export function splitEqual(total: number, ids: string[]): Shares {
   const base = Math.floor(total / ids.length);
-  let extra = total - base * ids.length;
+  const extra = total - base * ids.length;
   const out: Shares = {};
-  for (const id of ids) {
-    out[id] = base + (extra > 0 ? 1 : 0);
-    if (extra > 0) extra--;
-  }
+  ids.forEach((id, i) => {
+    out[id] = base + (i < extra ? 1 : 0);
+  });
   return out;
 }
 
@@ -25,16 +24,16 @@ export function splitShares(total: number, weights: Shares): Parsed<Shares> {
   const sum = ids.reduce((s, id) => s + weights[id]!, 0);
   if (sum <= 0) return { ok: false, message: 'Give at least 1 person a share' };
   const out: Shares = {};
-  const remainders: { id: string; rem: number; order: number }[] = [];
+  const remainders: { id: string; rem: number }[] = [];
   let given = 0;
-  ids.forEach((id, order) => {
+  ids.forEach((id) => {
     const exact = (total * weights[id]!) / sum;
     const floor = Math.floor(exact);
     out[id] = floor;
     given += floor;
-    remainders.push({ id, rem: exact - floor, order });
+    remainders.push({ id, rem: exact - floor });
   });
-  remainders.sort((a, b) => b.rem - a.rem || a.order - b.order);
+  remainders.sort((a, b) => b.rem - a.rem); // a stable sort keeps ties in the order listed
   for (let i = 0; i < total - given; i++) out[remainders[i]!.id]! += 1;
   return { ok: true, value: out };
 }
@@ -51,7 +50,7 @@ export function splitExact(total: number, amounts: Shares): Parsed<Shares> {
 /** Percentages that must add up to 100; cents are then shared by largest remainder. */
 export function splitPercent(total: number, percents: Shares): Parsed<Shares> {
   const sum = Object.values(percents).reduce((s, p) => s + p, 0);
-  if (Math.abs(sum - 100) > 1e-9) {
+  if (Math.round(sum * 1e6) !== 100 * 1e6) {
     return { ok: false, message: `Percentages add up to ${sum}, not 100` };
   }
   return splitShares(total, percents);

@@ -45,3 +45,40 @@ test('REQ-3.2 suggested payments clear every balance with at most n - 1 payments
     { from: 'b', to: 'a', amount: 100 },
   ]);
 });
+
+test('REQ-3.2 the person who owes most pays the person owed most, and people at 0 pay nobody', () => {
+  // Two creditors: the larger one (b, 500) is paid first, then a (300).
+  expect(settle({ a: 300, b: 500, c: -800 })).toEqual([
+    { from: 'c', to: 'b', amount: 500 },
+    { from: 'c', to: 'a', amount: 300 },
+  ]);
+  // Two debtors: the one who owes most (c) pays first.
+  expect(settle({ a: 800, b: -300, c: -500 })).toEqual([
+    { from: 'c', to: 'a', amount: 500 },
+    { from: 'b', to: 'a', amount: 300 },
+  ]);
+  // Someone at 0 is left out, and a debtor and creditor who match clear in 1 payment.
+  expect(settle({ a: 0, b: 250, c: -250 })).toEqual([{ from: 'c', to: 'b', amount: 250 }]);
+  expect(settle({ a: 0, b: 0 })).toEqual([]);
+  // A debtor cleared by the first payment is not paid again.
+  expect(settle({ a: 100, b: 100, c: -100, d: -100 })).toEqual([
+    { from: 'c', to: 'a', amount: 100 },
+    { from: 'd', to: 'b', amount: 100 },
+  ]);
+});
+
+test('REQ-3.3 a group is settled only when every balance is 0', () => {
+  expect(isSettled({ a: 0, b: 0 })).toBe(true);
+  expect(isSettled({})).toBe(true);
+  expect(isSettled({ a: 0, b: 5 })).toBe(false);
+  expect(isSettled({ a: -5, b: 0 })).toBe(false);
+});
+
+test('REQ-3.2 payments are never invented when the balances do not add up', () => {
+  expect(settle({ a: 100 })).toEqual([]);
+  expect(settle({ a: -100 })).toEqual([]);
+  expect(settle({ a: 0, b: 100 })).toEqual([]);
+  expect(settle({ a: 0, b: -100 })).toEqual([]);
+  expect(settle({ b: -100, c: 300 })).toEqual([{ from: 'b', to: 'c', amount: 100 }]);
+  expect(settle({ b: -300, c: 100 })).toEqual([{ from: 'b', to: 'c', amount: 100 }]);
+});

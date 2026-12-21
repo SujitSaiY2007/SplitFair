@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { addPerson, emptyGroup, MAX_PEOPLE, type Group } from '../src/lib/group';
+import { addExpense, addPerson, emptyGroup, MAX_PEOPLE, removeExpense, type Group } from '../src/lib/group';
 import { formatMoney, parseAmount } from '../src/lib/money';
 
 function groupOf(count: number): Group {
@@ -63,9 +63,19 @@ describe('amounts', () => {
     expect(parseAmount('0.01')).toEqual({ ok: true, value: 1 });
   });
 
-  test('money is shown in rupees with 2 decimals', () => {
+  test('REQ-5.1 money in the summary is shown in rupees with 2 decimals', () => {
     expect(formatMoney(12050)).toBe('₹120.50');
     expect(formatMoney(7)).toBe('₹0.07');
     expect(formatMoney(-150)).toBe('-₹1.50');
+    expect(formatMoney(0)).toBe('₹0.00');
   });
+});
+
+test('an expense can be added and removed again without touching the others', () => {
+  const e = (id: string) => ({ id, description: id, paidBy: 'a', amount: 100, owed: { a: 100 } });
+  const g = addExpense(addExpense(emptyGroup(), e('x')), e('y'));
+  expect(g.expenses.map((x) => x.id)).toEqual(['x', 'y']);
+  expect(removeExpense(g, 'x').expenses.map((x) => x.id)).toEqual(['y']);
+  expect(removeExpense(g, 'nope').expenses).toHaveLength(2);
+  expect(g.expenses).toHaveLength(2);
 });
