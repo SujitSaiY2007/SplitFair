@@ -1,17 +1,17 @@
 {
   "schema": "traceloop/report@1",
-  "generatedAt": "2026-12-21T13:54:31.373Z",
+  "generatedAt": "2026-12-21T15:25:22.080Z",
   "tool": {
     "name": "traceloop",
     "version": "0.1.0"
   },
   "run": {
     "repo": "SujitSaiY2007/SplitFair",
-    "sha": "6be720e15464dd5b8ef7e34f4671f98dd97ee9f9",
+    "sha": "9a1d29b6c30967f6c3b98ab97e2f10f8067be26b",
     "ref": "refs/heads/main",
     "branch": "main",
     "event": "push",
-    "baseSha": "1d5bf2d5f3b8a180c167f46a625da9717a3a1c14"
+    "baseSha": "6be720e15464dd5b8ef7e34f4671f98dd97ee9f9"
   },
   "summary": {
     "total": 16,
@@ -23,7 +23,7 @@
       "untested": 0,
       "reverify": 0
     },
-    "touched": 16
+    "touched": 0
   },
   "gate": {
     "passed": true,
@@ -240,12 +240,8 @@
           "message": "its tests caught 6 of the 46 mutants they ran"
         }
       ],
-      "touched": true,
-      "touchReasons": [
-        "test \"REQ-1.1 the app shows \"Name is required\" for a blank name\" changed",
-        "test \"people > REQ-1.1 a blank name is rejected with \"Name is required\"\" changed",
-        "code it runs changed (src/lib/group.ts)"
-      ],
+      "touched": false,
+      "touchReasons": [],
       "blocking": false
     },
     {
@@ -321,11 +317,8 @@
           "message": "its tests caught 12 of the 31 mutants they ran"
         }
       ],
-      "touched": true,
-      "touchReasons": [
-        "test \"people > REQ-1.2 a name already in the group, ignoring case, is rejected\" changed",
-        "code it runs changed (src/lib/group.ts)"
-      ],
+      "touched": false,
+      "touchReasons": [],
       "blocking": false
     },
     {
@@ -405,11 +398,8 @@
           "message": "its tests caught 8 of the 31 mutants they ran"
         }
       ],
-      "touched": true,
-      "touchReasons": [
-        "test \"people > REQ-1.3 a group of 20 people refuses another person\" changed",
-        "code it runs changed (src/lib/group.ts)"
-      ],
+      "touched": false,
+      "touchReasons": [],
       "blocking": false
     },
     {
@@ -492,11 +482,8 @@
           "message": "its tests caught 11 of the 24 mutants they ran"
         }
       ],
-      "touched": true,
-      "touchReasons": [
-        "test \"amounts > REQ-1.4 an amount with more than 2 decimals is rejected with \"Use at most 2 decimals\"\" changed",
-        "code it runs changed (src/lib/money.ts)"
-      ],
+      "touched": false,
+      "touchReasons": [],
       "blocking": false
     },
     {
@@ -581,11 +568,8 @@
           "message": "its tests caught 12 of the 27 mutants they ran"
         }
       ],
-      "touched": true,
-      "touchReasons": [
-        "test \"amounts > REQ-1.5 an amount that is 0, negative or not a number is rejected\" changed",
-        "code it runs changed (src/lib/money.ts)"
-      ],
+      "touched": false,
+      "touchReasons": [],
       "blocking": false
     },
     {
@@ -659,11 +643,8 @@
           "message": "its tests caught 7 of the 10 mutants they ran"
         }
       ],
-      "touched": true,
-      "touchReasons": [
-        "test \"REQ-2.1 an equal split gives whole-cent shares that add up to the exact total\" changed",
-        "code it runs changed (src/lib/split.ts)"
-      ],
+      "touched": false,
+      "touchReasons": [],
       "blocking": false
     },
     {
@@ -737,11 +718,8 @@
           "message": "its tests caught 7 of the 10 mutants they ran"
         }
       ],
-      "touched": true,
-      "touchReasons": [
-        "test \"REQ-2.2 extra cents go 1 each to the people listed first\" changed",
-        "code it runs changed (src/lib/split.ts)"
-      ],
+      "touched": false,
+      "touchReasons": [],
       "blocking": false
     },
     {
@@ -863,13 +841,8 @@
           "message": "its tests caught 16 of the 35 mutants they ran"
         }
       ],
-      "touched": true,
-      "touchReasons": [
-        "test \"REQ-2.3 a split by shares is proportional and leftover cents go to the largest remainders\" changed",
-        "test \"REQ-2.3 leftover cents go to the largest remainder, then to the person listed first\" changed",
-        "test \"REQ-2.3 the cents go to the biggest remainders even when another person has a bigger share\" changed",
-        "code it runs changed (src/lib/split.ts)"
-      ],
+      "touched": false,
+      "touchReasons": [],
       "blocking": false
     },
     {
@@ -948,11 +921,8 @@
           "message": "its tests caught 22 of the 22 mutants they ran"
         }
       ],
-      "touched": true,
-      "touchReasons": [
-        "test \"REQ-2.4 exact amounts that do not add up are rejected with the difference in cents\" changed",
-        "code it runs changed (src/lib/split.ts)"
-      ],
+      "touched": false,
+      "touchReasons": [],
       "blocking": false
     },
     {
@@ -1071,12 +1041,8 @@
           "message": "its tests caught 7 of the 44 mutants they ran"
         }
       ],
-      "touched": true,
-      "touchReasons": [
-        "test \"REQ-2.5 percentages that do not add up to 100 are rejected\" changed",
-        "test \"REQ-2.5 percentages of exactly 100 are accepted and 1 percent off is rejected\" changed",
-        "code it runs changed (src/lib/split.ts)"
-      ],
+      "touched": false,
+      "touchReasons": [],
       "blocking": false
     },
     {
@@ -1156,11 +1122,8 @@
           "message": "its tests caught 3 of the 6 mutants they ran"
         }
       ],
-      "touched": true,
-      "touchReasons": [
-        "test \"REQ-3.1 each balance is paid minus owed and the balances add up to 0\" changed",
-        "code it runs changed (src/lib/settle.ts)"
-      ],
+      "touched": false,
+      "touchReasons": [],
       "blocking": false
     },
     {
@@ -1310,13 +1273,8 @@
           "message": "its tests caught 38 of the 52 mutants they ran"
         }
       ],
-      "touched": true,
-      "touchReasons": [
-        "test \"REQ-3.2 suggested payments clear every balance with at most n - 1 payments\" changed",
-        "test \"REQ-3.2 the person who owes most pays the person owed most, and people at 0 pay nobody\" changed",
-        "test \"REQ-3.2 payments are never invented when the balances do not add up\" changed",
-        "code it runs changed (src/lib/settle.ts)"
-      ],
+      "touched": false,
+      "touchReasons": [],
       "blocking": false
     },
     {
@@ -1535,13 +1493,8 @@
           "message": "its tests caught 26 of the 150 mutants they ran"
         }
       ],
-      "touched": true,
-      "touchReasons": [
-        "test \"REQ-3.3 the app shows \"All settled up\" when every balance is 0\" changed",
-        "test \"REQ-3.3 a group is settled only when every balance is 0\" changed",
-        "test \"REQ-3.3 the copied summary says \"All settled up\" when there is nothing to pay\" changed",
-        "code it runs changed (src/lib/group.ts)"
-      ],
+      "touched": false,
+      "touchReasons": [],
       "blocking": false
     },
     {
@@ -1769,13 +1722,8 @@
           "message": "its tests caught 45 of the 206 mutants they ran"
         }
       ],
-      "touched": true,
-      "touchReasons": [
-        "test \"REQ-4.1 the app restores the group saved in this browser\" changed",
-        "test \"REQ-4.1 the saved people and expenses come back when the page is opened again\" changed",
-        "test \"REQ-4.1 the group is saved under 1 fixed key in this browser\" changed",
-        "code it runs changed (src/lib/group.ts)"
-      ],
+      "touched": false,
+      "touchReasons": [],
       "blocking": false
     },
     {
@@ -1926,12 +1874,8 @@
           "message": "its tests caught 39 of the 82 mutants they ran"
         }
       ],
-      "touched": true,
-      "touchReasons": [
-        "test \"REQ-4.2 the app shows a notice when saved data is unreadable\" changed",
-        "test \"REQ-4.2 unreadable saved data starts an empty group with a notice\" changed",
-        "code it runs changed (src/lib/group.ts)"
-      ],
+      "touched": false,
+      "touchReasons": [],
       "blocking": false
     },
     {
@@ -2060,13 +2004,8 @@
           "message": "its tests caught 24 of the 25 mutants they ran"
         }
       ],
-      "touched": true,
-      "touchReasons": [
-        "test \"amounts > REQ-5.1 money in the summary is shown in rupees with 2 decimals\" changed",
-        "test \"REQ-5.1 the copied summary has 1 plain-text line per payment, like \"Asha pays Ben ₹120.50\"\" changed",
-        "test \"REQ-5.1 the summary falls back to the id for someone who is not in the group\" changed",
-        "code it runs changed (src/lib/money.ts)"
-      ],
+      "touched": false,
+      "touchReasons": [],
       "blocking": false
     }
   ],
@@ -4128,5 +4067,5 @@
   ],
   "unlinkedTests": 2,
   "warnings": [],
-  "durationMs": 80
+  "durationMs": 83
 }
